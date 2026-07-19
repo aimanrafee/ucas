@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCAS — Governance Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:#06080c;color:#e8eaed;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#06080c}
+::-webkit-scrollbar-thumb{background:#1e2235;border-radius:10px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(6,8,12,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5)}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#e8eaed}
+.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:#4dd9f6;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid rgba(77,217,246,0.2)}
+.nav-logo-text{font-weight:700;font-size:0.85rem}
+.nav-links{display:flex;align-items:center;gap:16px;list-style:none}
+.nav-links a{text-decoration:none;color:#949aae;font-size:0.72rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:#4dd9f6}
+.nav-links a.active{color:#4dd9f6}
+.hero{padding:80px 32px 40px;text-align:center;max-width:1000px;margin:0 auto}
+.hero-badge{display:inline-block;padding:4px 12px;border-radius:16px;font-size:0.6rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:rgba(91,141,239,0.08);border:1px solid rgba(91,141,239,0.2);color:#5b8def;margin-bottom:12px}
+.hero h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,#5b8def,#4dd9f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:0.85rem;color:#949aae;max-width:600px;margin:0 auto 20px;line-height:1.7}
+.gov-grid{max-width:1200px;margin:0 auto;padding:0 32px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.gov-card{border-radius:14px;background:rgba(17,19,24,0.8);border:1px solid rgba(30,34,53,0.6);padding:20px;transition:all 0.3s;cursor:default}
+.gov-card:hover{border-color:rgba(77,217,246,0.15);transform:translateY(-2px)}
+.gov-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.gov-card-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.gov-card .gci-blue{background:rgba(91,141,239,0.12);color:#5b8def}
+.gov-card .gci-amber{background:rgba(251,191,36,0.1);color:#fbbf24}
+.gov-card .gci-green{background:rgba(52,211,153,0.1);color:#34d399}
+.gov-card .gci-purple{background:rgba(167,139,250,0.1);color:#a78bfa}
+.gov-card .gci-cyan{background:rgba(77,217,246,0.1);color:#4dd9f6}
+.gov-card-status{font-size:0.55rem;padding:2px 8px;border-radius:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em}
+.gov-card-status.draft{background:rgba(251,191,36,0.1);color:#fbbf24;border:1px solid rgba(251,191,36,0.2)}
+.gov-card-status.ratified{background:rgba(52,211,153,0.1);color:#34d399;border:1px solid rgba(52,211,153,0.2)}
+.gov-card h3{font-size:0.85rem;font-weight:700;margin-bottom:4px}
+.gov-card .gov-path{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#545a72;margin-bottom:6px}
+.gov-card p{font-size:0.72rem;color:#949aae;line-height:1.5}
+.gov-card .gov-link{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:0.68rem;color:#4dd9f6;text-decoration:none}
+.gov-card .gov-link:hover{text-decoration:underline}
+.stats-row{display:flex;gap:20px;justify-content:center;padding:0 32px 32px;flex-wrap:wrap}
+.stat-card{padding:14px 24px;border-radius:12px;background:rgba(17,19,24,0.6);border:1px solid rgba(30,34,53,0.4);text-align:center;min-width:120px}
+.stat-card .sc-value{font-size:1.4rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:#4dd9f6}
+.stat-card .sc-label{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.08em;color:#545a72;margin-top:4px}
+.policy-grid{max-width:1200px;margin:0 auto;padding:0 32px 60px}
+.policy-grid h2{font-size:1.2rem;font-weight:700;margin-bottom:20px;color:#949aae}
+.policy-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px}
+.policy-item{padding:10px 14px;border-radius:8px;background:rgba(17,19,24,0.4);border:1px solid rgba(30,34,53,0.3);font-size:0.75rem;display:flex;align-items:center;gap:8px;cursor:pointer;transition:all 0.3s;text-decoration:none;color:#e8eaed}
+.policy-item:hover{border-color:rgba(77,217,246,0.15);background:rgba(26,29,40,0.6)}
+.policy-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.policy-dot.blue{background:#5b8def}
+.policy-dot.amber{background:#fbbf24}
+.policy-dot.green{background:#34d399}
+.section-title{font-size:clamp(1rem,2vw,1.3rem);font-weight:700;margin-bottom:16px;text-align:center}
+.section-title .dim{color:#545a72}
+@media(max-width:768px){
+  .hero{padding:60px 20px 24px}
+  .gov-grid{grid-template-columns:1fr;padding:0 16px 40px}
+  .policy-list{grid-template-columns:1fr}
+  .stats-row{gap:10px}
+  .stat-card{min-width:80px;padding:10px 14px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="main.html"><span class="nav-logo-icon">⟨/⟩</span><div><span class="nav-logo-text">UCAS</span><span class="nav-logo-sub">Governance</span></div></a>
+  <ul class="nav-links">
+    <li><a href="main.html">Home</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="governance.html" class="active">Governance</a></li>
+    <li><a href="index.html" class="nav-cta">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Explorer
+    </a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <div class="hero-badge">ISO 9001 · ISO/IEC 12207 · ISO 31000 Aligned</div>
+  <h1>Governance <span>Dashboard</span></h1>
+  <p>Charter, policies, roles, decision processes, quality management, risk oversight, and lifecycle governance for the UCAS project.</p>
+</div>
+<div class="stats-row" id="statsRow">
+  <div class="stat-card"><div class="sc-value" id="polCount">0</div><div class="sc-label">Policies</div></div>
+  <div class="stat-card"><div class="sc-value" id="docCount">0</div><div class="sc-label">Documents</div></div>
+  <div class="stat-card"><div class="sc-value" id="ratified">0</div><div class="sc-label">Ratified</div></div>
+  <div class="stat-card"><div class="sc-value" id="draftCount">0</div><div class="sc-label">In Draft</div></div>
+</div>
+<div class="gov-grid" id="govGrid"></div>
+<div class="policy-grid">
+  <h2 class="section-title">Policies &amp; <span class="dim">Processes</span></h2>
+  <div class="policy-list" id="policyList"></div>
+</div>
+<script>
+(function(){
+  const POLICIES=[
+    {n:'Change Policy',f:'CHANGE_POLICY.md',c:'amber'},{n:'Version Policy',f:'VERSION_POLICY.md',c:'blue'},{n:'Release Policy',f:'RELEASE_POLICY.md',c:'blue'},{n:'RFC Process',f:'RFC_PROCESS.md',c:'green'},{n:'Deprecation Policy',f:'DEPRECATION_POLICY.md',c:'amber'},{n:'Compatibility Policy',f:'COMPATIBILITY_POLICY.md',c:'blue'},{n:'Security Policy',f:'SECURITY_POLICY.md',c:'amber'},{n:'Ethics Policy',f:'ETHICS_POLICY.md',c:'green'},{n:'License Policy',f:'LICENSE_POLICY.md',c:'blue'},{n:'Code of Conduct',f:'CODE_OF_CONDUCT.md',c:'amber'}
+  ];
+  const CARDS=[
+    {i:'📋',c:'gci-blue',t:'Charter',p:'governance/CHARTER.md',d:'Project mission, scope, governing authority, and operational boundaries.',s:'Draft'},{i:'👥',c:'gci-cyan',t:'Roles',p:'governance/ROLES.md',d:'Defined roles, responsibilities, and appointment processes.',s:'Draft'},{i:'🏅',c:'gci-amber',t:'Membership',p:'governance/MEMBERSHIP.md',d:'Membership classes, criteria, rights, and obligations.',s:'Draft'},{i:'📊',c:'gci-purple',t:'Maturity Model',p:'governance/MATURITY_MODEL.md',d:'Document and implementation maturity levels and progression.',s:'Draft'},{i:'⚖️',c:'gci-green',t:'Decision Process',p:'governance/DECISION_PROCESS.md',d:'Voting, quorum, escalation, and consensus-building.',s:'Draft'},{i:'🔍',c:'gci-cyan',t:'Review Process',p:'governance/REVIEW_PROCESS.md',d:'Review procedures for specifications, proposals, and artefacts.',s:'Draft'},{i:'📝',c:'gci-blue',t:'Contributing Guide',p:'governance/CONTRIBUTING_GUIDE.md',d:'Practical guide for contributing to UCAS.',s:'Draft'}
+  ];
+  const $=(s,p)=>(p||document).querySelector(s);
+  const $$=(s,p)=>[...(p||document).querySelectorAll(s)];
+  function animateValue(id,target,dur){
+    const el=document.getElementById(id);if(!el)return;
+    const s=performance.now();
+    function tick(n){const p=Math.min((n-s)/dur,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e);if(p<1)requestAnimationFrame(tick)}
+    requestAnimationFrame(tick);
+  }
+  function buildCards(){
+    const grid=$('#govGrid');
+    grid.innerHTML=CARDS.map(c=>
+      `<div class="gov-card">
+        <div class="gov-card-header">
+          <div class="gov-card-icon ${c.c}">${c.i}</div>
+          <span class="gov-card-status ${c.s.toLowerCase()}">${c.s}</span>
+        </div>
+        <h3>${c.t}</h3>
+        <div class="gov-path">${c.p}</div>
+        <p>${c.d}</p>
+        <a class="gov-link" href="docs.html?file=${c.p}">View document →</a>
+      </div>`
+    ).join('');
+    anime({targets:'.gov-card',opacity:[0,1],translateY:[20,0],delay:anime.stagger(60),easing:'easeOutExpo',duration:600});
+  }
+  function buildPolicies(){
+    const list=$('#policyList');
+    list.innerHTML=POLICIES.map(p=>
+      `<a class="policy-item" href="docs.html?file=governance/${p.f}">
+        <span class="policy-dot ${p.c}"></span>${p.n}
+      </a>`
+    ).join('');
+  }
+  function init(){
+    buildCards();buildPolicies();
+    const t=POLICIES.length+CARDS.length;
+    animateValue('polCount',POLICIES.length,1000);
+    animateValue('docCount',t,1000);
+    animateValue('ratified',0,800);
+    animateValue('draftCount',t,1000);
+    anime({targets:'.stat-card',opacity:[0,1],translateY:[10,0],delay:anime.stagger(80),easing:'easeOutExpo',duration:500});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script src="nav-logo-anime.js"></script>
+</body>
+</html>

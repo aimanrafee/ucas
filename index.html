@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>UCAS — Universal Composable Architecture Standard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+<body>
+
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:1000;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:rgba(6,8,12,0.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5);font-family:'Inter',sans-serif;">
+    <a style="display:flex;align-items:center;gap:6px;text-decoration:none;color:#e8eaed" href="main.html"><span style="font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:800;color:#4dd9f6;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:5px;border:1px solid rgba(77,217,246,0.2)">⟨/⟩</span><span style="font-weight:700;font-size:0.78rem">UCAS</span><span style="font-size:0.65rem;color:#545a72;margin-left:2px">Explorer</span></a>
+    <div style="display:flex;align-items:center;gap:12px;list-style:none">
+      <a style="text-decoration:none;color:#949aae;font-size:0.68rem;font-weight:500;transition:color 0.3s" href="main.html">Home</a>
+      <a style="text-decoration:none;color:#949aae;font-size:0.68rem;font-weight:500;transition:color 0.3s" href="docs.html">Docs</a>
+      <a style="text-decoration:none;color:#4dd9f6;font-size:0.68rem;font-weight:500" href="index.html">Explorer</a>
+    </div>
+  </nav>
+
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">⟨/⟩</span>
+          <div class="logo-text">
+            <span class="logo-title">UCAS</span>
+            <span class="logo-sub">Repository Explorer</span>
+          </div>
+        </div>
+        <button id="toggleSidebar" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="Search files, directories..." autocomplete="off" spellcheck="false">
+          <kbd class="search-hint">/</kbd>
+        </div>
+        <div class="search-results-info hidden" id="searchInfo">
+          <span id="searchCount">0</span> results
+          <button id="clearSearch" class="clear-btn">Clear</button>
+        </div>
+      </div>
+
+      <nav id="filterNav">
+        <div class="filter-chips" id="filterChips">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip chip-core" data-filter="Core">● Core</button>
+          <button class="chip chip-planned" data-filter="Planned">● Planned</button>
+          <button class="chip chip-future" data-filter="Future">● Future</button>
+        </div>
+      </nav>
+
+      <div class="sidebar-stats" id="sidebarStats">
+        <div class="stat-item">
+          <div class="stat-icon stat-icon-dirs">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+          </div>
+          <div><span class="stat-value" id="statDirs">0</span><span class="stat-label">Dirs</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon stat-icon-files">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div><span class="stat-value" id="statFiles">0</span><span class="stat-label">Files</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon stat-icon-layers">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div><span class="stat-value" id="statLayers">0</span><span class="stat-label">Layers</span></div>
+        </div>
+      </div>
+
+      <div class="tree-scroll">
+        <div id="treeContainer">
+          <div class="tree-placeholder">
+            <div class="tree-placeholder-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <span>Loading repository tree...</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <header id="header">
+        <div class="header-left">
+          <button id="menuBtn" class="icon-btn" title="Menu" aria-label="Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="breadcrumb" id="breadcrumb">
+            <span class="crumb-sep">/</span>
+            <span class="crumb-item crumb-root">UCAS</span>
+          </div>
+        </div>
+        <div class="header-center">
+          <div class="view-tabs" id="viewTabs">
+            <button class="view-tab active" data-view="layers">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              Layers
+            </button>
+            <button class="view-tab" data-view="tree">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              Tree
+            </button>
+            <button class="view-tab" data-view="stats">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+              Stats
+            </button>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Research Phase</span>
+            <span class="version-badge">v0.1.0</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="content">
+        <div id="view-layers" class="view-content active">
+          <div id="heroSection">
+            <div class="hero-content">
+              <div class="hero-badge">Repository Explorer</div>
+              <h1>Universal Composable<br>Architecture Standard</h1>
+              <p>An open, vendor-neutral, implementation-neutral foundation for designing long-lived systems, specifications, architectures, protocols, and interoperable implementations.</p>
+              <div class="hero-stats" id="heroStats">
+                <div class="hero-stat-card">
+                  <span class="hero-stat-value" id="heroTotalFiles" data-count="0">0</span>
+                  <span class="hero-stat-label">Files</span>
+                </div>
+                <div class="hero-stat-card">
+                  <span class="hero-stat-value" id="heroTotalDirs" data-count="0">0</span>
+                  <span class="hero-stat-label">Directories</span>
+                </div>
+                <div class="hero-stat-card">
+                  <span class="hero-stat-value" id="heroTotalSize">0</span>
+                  <span class="hero-stat-label">Total Size</span>
+                </div>
+                <div class="hero-stat-card">
+                  <span class="hero-stat-value" id="heroCoreLayers" data-count="0">0</span>
+                  <span class="hero-stat-label">Core Layers</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <canvas id="heroCanvas"></canvas>
+            </div>
+          </div>
+
+          <div id="classificationBar">
+            <div class="class-bar">
+              <div class="class-bar-segment class-bar-core" id="barCore"></div>
+              <div class="class-bar-segment class-bar-planned" id="barPlanned"></div>
+              <div class="class-bar-segment class-bar-future" id="barFuture"></div>
+            </div>
+            <div class="class-legend">
+              <span><span class="legend-dot core-dot"></span> Core <strong id="coreCount">0</strong></span>
+              <span><span class="legend-dot planned-dot"></span> Planned <strong id="plannedCount">0</strong></span>
+              <span><span class="legend-dot future-dot"></span> Future <strong id="futureCount">0</strong></span>
+            </div>
+          </div>
+
+          <div id="layerGrid"></div>
+        </div>
+
+        <div id="view-tree" class="view-content">
+          <div class="view-tree-container">
+            <div id="fullTreeView"></div>
+          </div>
+        </div>
+
+        <div id="view-stats" class="view-content">
+          <div class="stats-dashboard">
+            <div class="stats-panel">
+              <h3>Classification Distribution</h3>
+              <div class="stats-chart" id="donutChart">
+                <canvas id="donutCanvas" width="200" height="200"></canvas>
+                <div class="donut-center">
+                  <span class="donut-total" id="donutTotal">0</span>
+                  <span class="donut-label">Total</span>
+                </div>
+              </div>
+            </div>
+            <div class="stats-panel">
+              <h3>Layer Breakdown</h3>
+              <div class="stats-table-wrap">
+                <table class="stats-table" id="statsTable">
+                  <thead><tr><th>Layer</th><th>Class</th><th>Files</th><th>Dirs</th><th>Size</th></tr></thead>
+                  <tbody id="statsBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="stats-panel stats-panel-wide">
+              <h3>Repository Timeline</h3>
+              <div class="timeline" id="timeline">
+                <div class="timeline-item active">
+                  <div class="tl-dot"></div>
+                  <div class="tl-content">
+                    <span class="tl-date">2026-07-19</span>
+                    <span class="tl-title">Repository Initialised</span>
+                    <span class="tl-desc">15 knowledge layers, 100+ directories, 100+ files</span>
+                  </div>
+                </div>
+                <div class="timeline-item future">
+                  <div class="tl-dot"></div>
+                  <div class="tl-content">
+                    <span class="tl-date">Next</span>
+                    <span class="tl-title">Foundation Maturation</span>
+                    <span class="tl-desc">Axioms, principles, ontology, and governance defined</span>
+                  </div>
+                </div>
+                <div class="timeline-item future">
+                  <div class="tl-dot"></div>
+                  <div class="tl-content">
+                    <span class="tl-date">Future</span>
+                    <span class="tl-title">Specification & Profiles</span>
+                    <span class="tl-desc">Normative specification and implementation profiles</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer id="footer">
+        <span>UCAS — Apache 2.0</span>
+        <span class="footer-motto">Build foundations that outlive implementations</span>
+        <span id="footerTime"></span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="detailPanel" class="detail-panel hidden">
+    <div class="detail-backdrop"></div>
+    <div class="detail-container">
+      <div class="detail-header">
+        <div class="detail-path-wrap">
+          <span class="detail-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+          <span class="detail-path" id="detailPath"></span>
+        </div>
+        <button class="icon-btn detail-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="detail-meta" id="detailMeta"></div>
+      <div class="detail-body">
+        <pre id="detailContent"><code class="loading-spinner"><span class="spinner"></span> Loading file content...</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+<script src="nav-logo-anime.js"></script>
+</body>
+</html>

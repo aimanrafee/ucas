@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCAS — Risk Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:#06080c;color:#e8eaed;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#06080c}
+::-webkit-scrollbar-thumb{background:#1e2235;border-radius:10px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(6,8,12,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5)}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#e8eaed}
+.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:#4dd9f6;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid rgba(77,217,246,0.2)}
+.nav-logo-text{font-weight:700;font-size:0.85rem}
+.nav-links{display:flex;align-items:center;gap:16px;list-style:none}
+.nav-links a{text-decoration:none;color:#949aae;font-size:0.72rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:#4dd9f6}
+.nav-links a.active{color:#4dd9f6}
+.hero{padding:80px 32px 40px;text-align:center;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-block;padding:4px 14px;border-radius:16px;font-size:0.6rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#ef4444;margin-bottom:12px}
+.hero h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,#ef4444,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:0.85rem;color:#949aae;max-width:600px;margin:0 auto 20px;line-height:1.7}
+.content{max-width:1200px;margin:0 auto;padding:0 32px 60px}
+.toolbar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.toolbar select{padding:10px 14px;border-radius:8px;border:1px solid rgba(30,34,53,0.5);background:rgba(17,19,24,0.8);color:#e8eaed;font-size:0.72rem;font-family:'Inter',sans-serif;outline:none;cursor:pointer;transition:border-color 0.3s}
+.toolbar select:focus{border-color:#ef4444}
+.risk-table{width:100%;border-collapse:separate;border-spacing:0 4px}
+.risk-table th{text-align:left;padding:10px 14px;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.08em;color:#545a72;font-weight:600}
+.risk-table td{padding:12px 14px;font-size:0.72rem;border:none;background:rgba(17,19,24,0.5)}
+.risk-row{cursor:default;transition:all 0.3s}
+.risk-row:hover td{background:rgba(26,29,40,0.8)}
+.risk-row td:first-child{border-radius:8px 0 0 8px}
+.risk-row td:last-child{border-radius:0 8px 8px 0}
+.risk-id{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#ef4444;font-weight:600}
+.risk-impact{display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.55rem;font-weight:600;text-transform:uppercase}
+.risk-impact.critical{background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,0.2)}
+.risk-impact.high{background:rgba(249,115,22,0.1);color:#f97316;border:1px solid rgba(249,115,22,0.2)}
+.risk-impact.medium{background:rgba(251,191,36,0.1);color:#fbbf24;border:1px solid rgba(251,191,36,0.2)}
+.risk-impact.low{background:rgba(52,211,153,0.1);color:#34d399;border:1px solid rgba(52,211,153,0.2)}
+.risk-prob{padding:2px 8px;border-radius:6px;font-size:0.55rem;font-weight:600}
+.risk-prob.high{background:rgba(239,68,68,0.1);color:#ef4444}
+.risk-prob.med{background:rgba(251,191,36,0.1);color:#fbbf24}
+.risk-prob.low{background:rgba(52,211,153,0.1);color:#34d399}
+.risk-status{font-size:0.55rem;padding:2px 8px;border-radius:6px;text-transform:uppercase;font-weight:600}
+.risk-status.mitigated{background:rgba(52,211,153,0.1);color:#34d399;border:1px solid rgba(52,211,153,0.2)}
+.risk-status.open{background:rgba(239,68,68,0.1);color:#ef4444;border:1px solid rgba(239,68,68,0.2)}
+.risk-status.monitoring{background:rgba(251,191,36,0.1);color:#fbbf24;border:1px solid rgba(251,191,36,0.2)}
+.risk-status.accepted{background:rgba(84,90,114,0.1);color:#545a72;border:1px solid rgba(84,90,114,0.2)}
+.section-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:#949aae}
+@media(max-width:768px){
+  .risk-table{font-size:0.65rem}
+  .risk-table td,.risk-table th{padding:8px 6px}
+  .content{padding:0 12px 40px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="main.html"><span class="nav-logo-icon">⟨/⟩</span><div><span class="nav-logo-text">UCAS</span><span class="nav-logo-sub">Risk</span></div></a>
+  <ul class="nav-links">
+    <li><a href="main.html">Home</a></li><li><a href="quality.html">Quality</a></li>
+    <li><a href="risk.html" class="active">Risk</a></li>
+    <li><a href="index.html">Explorer →</a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <div class="hero-badge">ISO 31000 · Risk-Based Thinking</div>
+  <h1>Risk <span>Register</span></h1>
+  <p>Identified risks, assessments, treatment plans, and monitoring status aligned with ISO 31000 risk management framework.</p>
+</div>
+<div class="content">
+  <div class="section-title">Risk <span style="color:#545a72">Register</span></div>
+  <div class="toolbar">
+    <select id="impactFilter"><option value="all">All Impact</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+    <select id="statusFilter"><option value="all">All Status</option><option value="open">Open</option><option value="mitigated">Mitigated</option><option value="monitoring">Monitoring</option><option value="accepted">Accepted</option></select>
+  </div>
+  <table class="risk-table" id="riskTable">
+    <thead><tr><th>ID</th><th>Risk</th><th>Impact</th><th>Prob</th><th>Score</th><th>Treatment</th><th>Status</th></tr></thead>
+    <tbody id="riskBody"></tbody>
+  </table>
+</div>
+<script>
+(function(){
+  const RISKS=[
+    {id:'RISK-001',r:'Scope creep from ungoverned contributions',i:'high',p:'med',s:12,t:'Establish change control process and formal RFC procedure',st:'mitigated'},
+    {id:'RISK-002',r:'Specification divergence over time',i:'critical',p:'low',s:10,t:'Adopt ADR system and release management with formal reviews',st:'monitoring'},
+    {id:'RISK-003',r:'Loss of institutional knowledge',i:'high',p:'med',s:12,t:'Comprehensive documentation and knowledge layer with templates',st:'mitigated'},
+    {id:'RISK-004',r:'Low contributor engagement and attrition',i:'medium',p:'high',s:10,t:'Membership program, contribution guides, and recognition framework',st:'open'},
+    {id:'RISK-005',r:'Quality inconsistency across documents',i:'high',p:'high',s:18,t:'Quality management system with templates, reviews, and maturity model',st:'mitigated'},
+    {id:'RISK-006',r:'Non-conformance to ISO standards',i:'critical',p:'low',s:10,t:'ISO alignment embedded in governance and quality frameworks',st:'monitoring'},
+    {id:'RISK-007',r:'Repository structure becoming unwieldy',i:'medium',p:'med',s:8,t:'Structural conventions and automated validation tooling',st:'open'},
+    {id:'RISK-008',r:'Licensing and legal ambiguity',i:'high',p:'low',s:8,t:'License policy and legal review as part of governance',st:'accepted'},
+    {id:'RISK-009',r:'Technology obsolescence of toolchain',i:'low',p:'med',s:4,t:'Toolchain independence guarantee - Markdown-only requirement',st:'mitigated'},
+    {id:'RISK-010',r:'Insufficient test coverage of specifications',i:'medium',p:'high',s:10,t:'Test layer and conformance specification development',st:'open'},
+    {id:'RISK-011',r:'Community governance disputes',i:'high',p:'low',s:8,t:'Formal charter, roles, and decision process with conflict resolution',st:'accepted'},
+    {id:'RISK-012',r:'Failure to achieve certification readiness',i:'critical',p:'med',s:16,t:'Dedicated certification layer with conformance and profiles',st:'open'}
+  ];
+  const $=(s)=>document.querySelector(s);
+  const impactMap={critical:'Critical',high:'High',medium:'Medium',low:'Low'};
+  function render(impact='all',status='all'){
+    const filtered=RISKS.filter(r=>(impact==='all'||r.i===impact)&&(status==='all'||r.st===status));
+    const body=$('#riskBody');
+    body.innerHTML=filtered.map(r=>
+      `<tr class="risk-row">
+        <td><span class="risk-id">${r.id}</span></td>
+        <td style="font-size:0.72rem">${r.r}</td>
+        <td><span class="risk-impact ${r.i}">${impactMap[r.i]}</span></td>
+        <td><span class="risk-prob ${r.p}">${r.p==='high'?'High':r.p==='med'?'Medium':'Low'}</span></td>
+        <td style="font-family:'JetBrains Mono',monospace;font-weight:700;color:${r.s>=15?'#ef4444':r.s>=10?'#f97316':'#fbbf24'}">${r.s}</td>
+        <td style="font-size:0.68rem;color:#949aae;max-width:200px">${r.t}</td>
+        <td><span class="risk-status ${r.st}">${r.st}</span></td>
+      </tr>`
+    ).join('');
+    anime({targets:'.risk-row',opacity:[0,1],translateY:[8,0],delay:anime.stagger(25),easing:'easeOutExpo',duration:400});
+  }
+  function init(){
+    render();
+    $('#impactFilter').addEventListener('change',function(){render(this.value,$('#statusFilter').value)});
+    $('#statusFilter').addEventListener('change',function(){render($('#impactFilter').value,this.value)});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script src="nav-logo-anime.js"></script>
+</body>
+</html>

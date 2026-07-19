@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCAS — Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:#06080c;color:#e8eaed;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#06080c}
+::-webkit-scrollbar-thumb{background:#1e2235;border-radius:10px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(6,8,12,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5)}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#e8eaed}
+.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:#4dd9f6;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid rgba(77,217,246,0.2)}
+.nav-logo-text{font-weight:700;font-size:0.85rem}
+.nav-links{display:flex;align-items:center;gap:16px;list-style:none}
+.nav-links a{text-decoration:none;color:#949aae;font-size:0.72rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:#4dd9f6}
+.nav-links a.active{color:#4dd9f6}
+.hero{padding:80px 32px 24px;text-align:center;max-width:800px;margin:0 auto}
+.hero h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,#4dd9f6,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:0.85rem;color:#949aae;max-width:500px;margin:0 auto;line-height:1.7}
+.search-box{max-width:640px;margin:16px auto 0;position:relative}
+.search-box input{width:100%;padding:14px 18px 14px 44px;border-radius:12px;border:1px solid rgba(30,34,53,0.5);background:rgba(17,19,24,0.8);color:#e8eaed;font-size:0.85rem;font-family:'Inter',sans-serif;outline:none;transition:all 0.3s}
+.search-box input:focus{border-color:#4dd9f6;background:rgba(17,19,24,1);box-shadow:0 0 0 3px rgba(77,217,246,0.08)}
+.search-box input::placeholder{color:#545a72}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#545a72;pointer-events:none}
+.content{max-width:900px;margin:0 auto;padding:0 32px 60px}
+.search-meta{font-size:0.72rem;color:#545a72;margin:12px 0 16px;min-height:20px}
+.search-meta strong{color:#949aae}
+.results{display:flex;flex-direction:column;gap:8px}
+.result-item{padding:14px 16px;border-radius:10px;background:rgba(17,19,24,0.5);border:1px solid rgba(30,34,53,0.4);transition:all 0.3s;text-decoration:none;color:#e8eaed;display:block}
+.result-item:hover{border-color:rgba(77,217,246,0.15);background:rgba(26,29,40,0.6);transform:translateX(3px)}
+.ri-title{font-size:0.82rem;font-weight:600;margin-bottom:2px}
+.ri-path{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#545a72;margin-bottom:4px}
+.ri-desc{font-size:0.7rem;color:#949aae;line-height:1.4}
+.ri-snippet{font-size:0.68rem;color:#5b8def;background:rgba(91,141,239,0.06);padding:6px 10px;border-radius:6px;margin-top:4px;border-left:2px solid rgba(91,141,239,0.2)}
+.empty-state{text-align:center;padding:40px 0;color:#545a72;font-size:0.85rem}
+.empty-state .es-icon{font-size:2rem;margin-bottom:8px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.filter-chip{padding:4px 12px;border-radius:12px;font-size:0.6rem;font-weight:500;cursor:pointer;border:1px solid rgba(30,34,53,0.5);background:transparent;color:#545a72;transition:all 0.3s}
+.filter-chip:hover{border-color:rgba(77,217,246,0.2);color:#949aae}
+.filter-chip.active{background:rgba(77,217,246,0.08);border-color:rgba(77,217,246,0.3);color:#4dd9f6}
+@media(max-width:768px){
+  .hero{padding:60px 20px 20px}
+  .content{padding:0 16px 40px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="main.html"><span class="nav-logo-icon">⟨/⟩</span><div><span class="nav-logo-text">UCAS</span><span class="nav-logo-sub">Search</span></div></a>
+  <ul class="nav-links">
+    <li><a href="main.html">Home</a></li><li><a href="certification.html">Certification</a></li>
+    <li><a href="search.html" class="active">Search</a></li>
+    <li><a href="index.html">Explorer →</a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <h1>Search <span>UCAS</span></h1>
+  <p>Full-text search across all documents, specifications, and records.</p>
+  <div class="search-box">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="searchInput" placeholder="Search documents, ADRs, specs..." autocomplete="off" autofocus>
+  </div>
+</div>
+<div class="content">
+  <div class="filters" id="filterBar"></div>
+  <div class="search-meta" id="searchMeta">Type a query to search across all UCAS documents.</div>
+  <div class="results" id="results"></div>
+</div>
+<script>
+(function(){
+  const INDEX=[
+    {t:'Architecture Overview',p:'architecture/OVERVIEW.md',d:'High-level architectural description and scope of UCAS.',s:['architecture','overview','design','system']},
+    {t:'Architecture Layers',p:'architecture/LAYERS.md',d:'Vertical decomposition into architectural layers.',s:['layers','decomposition','structure']},
+    {t:'Architecture Modules',p:'architecture/MODULES.md',d:'Module boundaries, interfaces, and internal structure.',s:['modules','components','interfaces']},
+    {t:'Architecture Components',p:'architecture/COMPONENTS.md',d:'Component specifications, lifecycles, and interactions.',s:['components','lifecycle','interaction']},
+    {t:'Architecture Data Flow',p:'architecture/DATA_FLOW.md',d:'Data movement and transformations across layers.',s:['data','flow','pipeline','transform']},
+    {t:'Architecture Security',p:'architecture/SECURITY.md',d:'Security architecture, threat models, countermeasures.',s:['security','threat','model','countermeasure']},
+    {t:'Governance Charter',p:'governance/CHARTER.md',d:'Project mission, scope, governing authority.',s:['charter','mission','scope','authority']},
+    {t:'Governance Roles',p:'governance/ROLES.md',d:'Roles, responsibilities, and appointment processes.',s:['roles','responsibilities','appointment']},
+    {t:'Governance Membership',p:'governance/MEMBERSHIP.md',d:'Membership classes, criteria, rights.',s:['membership','criteria','rights']},
+    {t:'Governance Maturity Model',p:'governance/MATURITY_MODEL.md',d:'Document maturity levels and progression.',s:['maturity','levels','progression']},
+    {t:'Governance Decision Process',p:'governance/DECISION_PROCESS.md',d:'Voting, quorum, escalation.',s:['decision','voting','quorum','consensus']},
+    {t:'Governance Review Process',p:'governance/REVIEW_PROCESS.md',d:'Review procedures for artefacts.',s:['review','procedures','artefacts']},
+    {t:'Governance Contributing Guide',p:'governance/CONTRIBUTING_GUIDE.md',d:'Practical guide for contributing to UCAS.',s:['contributing','guide','contribution']},
+    {t:'Governance Change Policy',p:'governance/CHANGE_POLICY.md',d:'Change control policy and process.',s:['change','control','policy']},
+    {t:'Governance Version Policy',p:'governance/VERSION_POLICY.md',d:'Version management and numbering.',s:['version','numbering','semver']},
+    {t:'Governance Release Policy',p:'governance/RELEASE_POLICY.md',d:'Release management process.',s:['release','management','process']},
+    {t:'Governance RFC Process',p:'governance/RFC_PROCESS.md',d:'Request for Comments process.',s:['rfc','request','comments','proposal']},
+    {t:'Governance Security Policy',p:'governance/SECURITY_POLICY.md',d:'Security reporting and response.',s:['security','reporting','response']},
+    {t:'Governance Code of Conduct',p:'governance/CODE_OF_CONDUCT.md',d:'Community code of conduct.',s:['conduct','community','behavior']},
+    {t:'Quality Manual',p:'quality/QUALITY_MANUAL.md',d:'Quality management system aligned with ISO 9001.',s:['quality','manual','iso 9001','qms']},
+    {t:'Quality Policy',p:'quality/QUALITY_POLICY.md',d:'Quality policy and objectives.',s:['quality','policy','objectives']},
+    {t:'Quality QA Plan',p:'quality/QA_PLAN.md',d:'Quality assurance plan.',s:['quality','assurance','audit','review']},
+    {t:'Quality Metrics',p:'quality/METRICS.md',d:'Quality metrics and targets.',s:['metrics','measurement','targets']},
+    {t:'Quality Audits',p:'quality/AUDITS.md',d:'Audit records and findings.',s:['audit','findings','corrective']},
+    {t:'Quality Improvement',p:'quality/IMPROVEMENT.md',d:'Continuous improvement records.',s:['improvement','corrective','preventive']},
+    {t:'Risk Register',p:'risk/RISK_REGISTER.md',d:'Identified risks with assessments.',s:['risk','register','assessment','treatment']},
+    {t:'Risk Assessment',p:'risk/RISK_ASSESSMENT.md',d:'Risk assessment methodology.',s:['risk','assessment','methodology']},
+    {t:'Risk Treatment',p:'risk/RISK_TREATMENT.md',d:'Risk treatment plans.',s:['risk','treatment','mitigation']},
+    {t:'Lifecycle Model',p:'lifecycle/LIFECYCLE_MODEL.md',d:'Overall lifecycle process framework.',s:['lifecycle','model','process']},
+    {t:'Lifecycle Technical',p:'lifecycle/TECHNICAL.md',d:'Technical processes for development.',s:['technical','development','implementation']},
+    {t:'Lifecycle Management',p:'lifecycle/MANAGEMENT.md',d:'Technical management processes.',s:['management','planning','control']},
+    {t:'Profiles',p:'profiles/OVERVIEW.md',d:'Application profiles and configurations.',s:['profiles','configuration','domains']},
+    {t:'Certification Conformance',p:'certification/CONFORMANCE.md',d:'Conformance criteria for certification.',s:['certification','conformance','criteria']},
+    {t:'ADR Log',p:'adr/README.md',d:'Architectural Decision Records.',s:['adr','decision','record','architecture']},
+    {t:'Specification Index',p:'spec/README.md',d:'Specification documents index.',s:['specification','spec','index']},
+    {t:'Foundation Overview',p:'foundation/overview.md',d:'Foundation layer documentation.',s:['foundation','overview','base']},
+    {t:'References Index',p:'references/INDEX.md',d:'Reference documents listing.',s:['references','index','bibliography']},
+    {t:'Templates Index',p:'templates/INDEX.md',d:'Document templates for all artefact types.',s:['templates','templates','boilerplate']}
+  ];
+
+  const CATS=[
+    {k:'all',l:'All'},{k:'governance',l:'Governance'},{k:'architecture',l:'Architecture'},
+    {k:'quality',l:'Quality'},{k:'risk',l:'Risk'},{k:'lifecycle',l:'Lifecycle'},
+    {k:'certification',l:'Certification'},{k:'adr',l:'ADR'},{k:'spec',l:'Spec'}
+  ];
+
+  const $=(s)=>document.querySelector(s);
+
+  function getCat(path){
+    const m=path.match(/^([^/]+)/);
+    return m?m[1]:'other';
+  }
+
+  function render(query,cat){
+    const q=query.toLowerCase().trim();
+    const meta=$('#searchMeta');
+    const results=$('#results');
+
+    if(!q){meta.innerHTML='Type a query to search across all UCAS documents.';results.innerHTML='';return}
+
+    const matched=INDEX.filter(item=>{
+      if(cat!=='all' && getCat(item.p)!==cat)return false;
+      const searchText=[item.t,item.d,...item.s].join(' ').toLowerCase();
+      // Split query into terms, all must match
+      const terms=q.split(/\s+/).filter(Boolean);
+      return terms.every(t=>searchText.includes(t));
+    });
+
+    if(matched.length===0){
+      meta.innerHTML=`No results for "<strong>${q}</strong>"`;
+      results.innerHTML=`<div class="empty-state"><div class="es-icon">🔍</div>No documents match your query. Try different terms.</div>`;
+      return;
+    }
+
+    meta.innerHTML=`<strong>${matched.length}</strong> result${matched.length===1?'':'s'} for "<strong>${q}</strong>"`;
+
+    results.innerHTML=matched.map(item=>{
+      // Build snippet
+      const searchText=[item.t,item.d,...item.s].join(' ');
+      const idx=searchText.toLowerCase().indexOf(q);
+      let snippet='';
+      if(idx>=0){
+        const start=Math.max(0,idx-40);
+        const end=Math.min(searchText.length,idx+q.length+60);
+        snippet=(start>0?'…':'')+searchText.substring(start,end)+(end<searchText.length?'…':'');
+      }
+      return `<a class="result-item" href="docs.html?file=${item.p}">
+        <div class="ri-title">${highlight(item.t,q)}</div>
+        <div class="ri-path">${item.p}</div>
+        <div class="ri-desc">${highlight(item.d,q)}</div>
+        ${snippet?`<div class="ri-snippet">${highlight(snippet,q)}</div>`:''}
+      </a>`;
+    }).join('');
+
+    anime({targets:'.result-item',opacity:[0,1],translateY:[8,0],delay:anime.stagger(30),easing:'easeOutExpo',duration:400});
+  }
+
+  function highlight(text,query){
+    if(!query)return text;
+    const q=query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    return text.replace(new RegExp(`(${q})`,'gi'),'<strong style="color:#4dd9f6">$1</strong>');
+  }
+
+  function buildFilters(){
+    const bar=$('#filterBar');
+    bar.innerHTML=CATS.map(c=>
+      `<span class="filter-chip${c.k==='all'?' active':''}" data-cat="${c.k}">${c.l}</span>`
+    ).join('');
+    bar.addEventListener('click',function(e){
+      const chip=e.target.closest('.filter-chip');
+      if(!chip)return;
+      $$('.filter-chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      render($('#searchInput').value,chip.dataset.cat);
+    });
+  }
+
+  const $$=(s)=>[...document.querySelectorAll(s)];
+
+  function init(){
+    buildFilters();
+    let debounceTimer;
+    $('#searchInput').addEventListener('input',function(){
+      clearTimeout(debounceTimer);
+      const activeCat=document.querySelector('.filter-chip.active');
+      debounceTimer=setTimeout(()=>render(this.value,activeCat?activeCat.dataset.cat:'all'),150);
+    });
+  }
+
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script src="nav-logo-anime.js"></script>
+</body>
+</html>

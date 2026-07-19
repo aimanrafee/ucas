@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCAS — ADR Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:#06080c;color:#e8eaed;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#06080c}
+::-webkit-scrollbar-thumb{background:#1e2235;border-radius:10px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(6,8,12,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5)}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#e8eaed}
+.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:#4dd9f6;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid rgba(77,217,246,0.2)}
+.nav-logo-text{font-weight:700;font-size:0.85rem}
+.nav-links{display:flex;align-items:center;gap:16px;list-style:none}
+.nav-links a{text-decoration:none;color:#949aae;font-size:0.72rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:#4dd9f6}
+.nav-links a.active{color:#4dd9f6}
+.hero{padding:80px 32px 40px;text-align:center;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-block;padding:4px 14px;border-radius:16px;font-size:0.6rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);color:#fbbf24;margin-bottom:12px}
+.hero h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,#fbbf24,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:0.85rem;color:#949aae;max-width:600px;margin:0 auto 20px;line-height:1.7}
+.content{max-width:1100px;margin:0 auto;padding:0 32px 60px}
+.toolbar{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.toolbar input{flex:1;min-width:200px;padding:10px 14px;border-radius:8px;border:1px solid rgba(30,34,53,0.5);background:rgba(17,19,24,0.8);color:#e8eaed;font-size:0.75rem;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.3s}
+.toolbar input:focus{border-color:#fbbf24}
+.toolbar input::placeholder{color:#545a72}
+.toolbar select{padding:10px 14px;border-radius:8px;border:1px solid rgba(30,34,53,0.5);background:rgba(17,19,24,0.8);color:#e8eaed;font-size:0.75rem;font-family:'Inter',sans-serif;outline:none;cursor:pointer}
+.adr-list{display:flex;flex-direction:column;gap:8px}
+.adr-item{padding:16px 18px;border-radius:10px;background:rgba(17,19,24,0.8);border:1px solid rgba(30,34,53,0.5);border-left:3px solid;transition:all 0.3s;cursor:default}
+.adr-item:hover{transform:translateX(3px);border-color:rgba(251,191,36,0.15)}
+.adr-item.accepted{border-left-color:#34d399}
+.adr-item.rejected{border-left-color:#ef4444}
+.adr-item.proposed{border-left-color:#fbbf24}
+.adr-item.superseded{border-left-color:#545a72}
+.adr-item.draft{border-left-color:#5b8def}
+.adr-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;flex-wrap:wrap;gap:6px}
+.adr-id{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#fbbf24;font-weight:600}
+.adr-title{font-size:0.82rem;font-weight:600}
+.adr-status{font-size:0.55rem;padding:2px 8px;border-radius:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em}
+.adr-status.proposed{background:rgba(251,191,36,0.1);color:#fbbf24;border:1px solid rgba(251,191,36,0.2)}
+.adr-status.accepted{background:rgba(52,211,153,0.1);color:#34d399;border:1px solid rgba(52,211,153,0.2)}
+.adr-status.rejected{background:rgba(239,68,68,0.1);color:#ef4444;border:1px solid rgba(239,68,68,0.2)}
+.adr-status.superseded{background:rgba(84,90,114,0.1);color:#545a72;border:1px solid rgba(84,90,114,0.2)}
+.adr-status.draft{background:rgba(91,141,239,0.1);color:#5b8def;border:1px solid rgba(91,141,239,0.2)}
+.adr-meta{font-size:0.62rem;color:#545a72;display:flex;gap:12px;margin-top:4px}
+.adr-desc{font-size:0.72rem;color:#949aae;margin-top:6px;line-height:1.5}
+.adr-link{color:#4dd9f6;font-size:0.65rem;text-decoration:none;display:inline-block;margin-top:4px}
+.adr-link:hover{text-decoration:underline}
+.section-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:#949aae}
+.stat-label{margin-bottom:20px;font-size:0.78rem;color:#545a72}
+.stat-label strong{color:#e8eaed}
+@media(max-width:768px){
+  .hero{padding:60px 20px 24px}
+  .content{padding:0 16px 40px}
+  .toolbar{flex-direction:column}
+  .adr-header{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="main.html"><span class="nav-logo-icon">⟨/⟩</span><div><span class="nav-logo-text">UCAS</span><span class="nav-logo-sub">ADR</span></div></a>
+  <ul class="nav-links">
+    <li><a href="main.html">Home</a></li><li><a href="research.html">Research</a></li>
+    <li><a href="adr.html" class="active">ADR</a></li>
+    <li><a href="index.html">Explorer →</a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <div class="hero-badge">Architectural Decision Records</div>
+  <h1>ADR <span>Log</span></h1>
+  <p>Every significant architectural and governance decision, recorded with context, alternatives, consequences, and rationale.</p>
+</div>
+<div class="content">
+  <div class="section-title">Decision <span style="color:#545a72">Records</span></div>
+  <div class="toolbar">
+    <input type="text" id="adrSearch" placeholder="Search decisions..." autocomplete="off">
+    <select id="statusFilter"><option value="all">All Status</option><option value="accepted">Accepted</option><option value="proposed">Proposed</option><option value="draft">Draft</option><option value="superseded">Superseded</option><option value="rejected">Rejected</option></select>
+  </div>
+  <div class="stat-label">Showing <strong id="showCount">0</strong> of <strong id="totalCount">0</strong> decisions</div>
+  <div class="adr-list" id="adrList"></div>
+</div>
+<script>
+(function(){
+  const ADRS=[
+    {id:'ADR-0001',t:'Use 20-Layer Repository Structure',s:'accepted',d:'Adopt a 20-layer vertical decomposition for organizing all artefacts, aligned with ISO/IEC 12207 lifecycle processes and ISO 9001 quality management.'},
+    {id:'ADR-0002',t:'ISO-Aligned Documentation Framework',s:'accepted',d:'Adopt ISO/IEC 26514 as the guiding standard for documentation structure, naming, and content requirements.'},
+    {id:'ADR-0003',t:'Markdown as Primary Format',s:'accepted',d:'Use Markdown for all text artefacts to maximize portability, version control diffing, and toolchain compatibility.'},
+    {id:'ADR-0004',t:'Architecture Decision Records',s:'accepted',d:'Record all significant decisions as ADRs with context, options, consequences, and rationale, stored under adr/.'},
+    {id:'ADR-0005',t:'Semantic Versioning Strategy',s:'proposed',d:'Apply semantic versioning to the specification and all core artefacts, with a formal release process.'},
+    {id:'ADR-0006',t:'Quality Management Integration',s:'accepted',d:'Embed ISO 9001 quality management principles across all processes, with quality records in quality/.'},
+    {id:'ADR-0007',t:'Risk Management Framework',s:'proposed',d:'Adopt ISO 31000 risk management framework with risk register, assessments, and treatment plans in risk/.'},
+    {id:'ADR-0008',t:'Programming Language Selection',s:'draft',d:'Define criteria and process for selecting implementation languages for reference tooling.'},
+    {id:'ADR-0009',t:'Repository Tree Structure',s:'accepted',d:'Define the canonical tree structure for the UCAS repository, balancing navigability and completeness.'},
+    {id:'ADR-0010',t:'Document Maturity Model',s:'accepted',d:'Introduce a 4-tier maturity model: Draft → Review → Ratified → Archived, tracked in governance/.',},
+    {id:'ADR-0011',t:'Governance Model Definition',s:'accepted',d:'Adopt a lightweight meritocratic governance model with charter, roles, membership, and decision process.'},
+    {id:'ADR-0012',t:'Specification Separation Strategy',s:'proposed',d:'Separate specification artefacts from supporting documentation to improve clarity and certification readiness.'},
+    {id:'ADR-0013',t:'Deprecation Policy',s:'accepted',d:'Define formal deprecation process with deprecation notices, replacement proposals, and sunset timelines.'},
+    {id:'ADR-0014',t:'Toolchain Independence',s:'accepted',d:'All artefacts must be toolchain-independent; no build-time dependencies beyond standard Markdown rendering.'},
+    {id:'ADR-0015',t:'Cross-Reference Convention',s:'accepted',d:'Adopt a unified cross-reference convention using relative paths and anchor links for intra-repository links.'}
+  ];
+  const $=(s)=>document.querySelector(s);
+  function render(filter='all',query=''){
+    const q=query.toLowerCase();
+    const filtered=ADRS.filter(a=>(filter==='all'||a.s===filter)&&(q===''||a.t.toLowerCase().includes(q)||a.id.toLowerCase().includes(q)||a.d.toLowerCase().includes(q)));
+    const list=$('#adrList');
+    list.innerHTML=filtered.map(a=>
+      `<div class="adr-item ${a.s}">
+        <div class="adr-header">
+          <div><span class="adr-id">${a.id}</span> <span class="adr-title">${a.t}</span></div>
+          <span class="adr-status ${a.s}">${a.s}</span>
+        </div>
+        <div class="adr-desc">${a.d}</div>
+        <div class="adr-meta">
+          <span>📄 <a class="adr-link" href="docs.html?file=adr/${a.id.replace('ADR-','').padStart(4,'0')}_${a.t.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/_+$/,'')}.md">View record</a></span>
+        </div>
+      </div>`
+    ).join('');
+    $('#showCount').textContent=filtered.length;
+    $('#totalCount').textContent=ADRS.length;
+    anime({targets:'.adr-item',opacity:[0,1],translateY:[10,0],delay:anime.stagger(30),easing:'easeOutExpo',duration:400});
+  }
+  function init(){
+    render();
+    $('#adrSearch').addEventListener('input',function(){render($('#statusFilter').value,this.value)});
+    $('#statusFilter').addEventListener('change',function(){render(this.value,$('#adrSearch').value)});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script src="nav-logo-anime.js"></script>
+</body>
+</html>

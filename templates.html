@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCAS — Templates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:#06080c;color:#e8eaed;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#06080c}
+::-webkit-scrollbar-thumb{background:#1e2235;border-radius:10px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(6,8,12,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5)}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#e8eaed}
+.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:#4dd9f6;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid rgba(77,217,246,0.2)}
+.nav-logo-text{font-weight:700;font-size:0.85rem}
+.nav-links{display:flex;align-items:center;gap:16px;list-style:none}
+.nav-links a{text-decoration:none;color:#949aae;font-size:0.72rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:#4dd9f6}
+.nav-links a.active{color:#4dd9f6}
+.hero{padding:80px 32px 40px;text-align:center;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-block;padding:4px 14px;border-radius:16px;font-size:0.6rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:rgba(91,141,239,0.08);border:1px solid rgba(91,141,239,0.2);color:#5b8def;margin-bottom:12px}
+.hero h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,#5b8def,#4dd9f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:0.85rem;color:#949aae;max-width:600px;margin:0 auto 20px;line-height:1.7}
+.content{max-width:1200px;margin:0 auto;padding:0 32px 60px}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.tpl-card{padding:18px;border-radius:12px;background:rgba(17,19,24,0.8);border:1px solid rgba(30,34,53,0.6);transition:all 0.3s;cursor:default;border-left:3px solid}
+.tpl-card:hover{transform:translateY(-2px)}
+.tpl-card.tp-blue{border-left-color:#5b8def}
+.tpl-card.tp-cyan{border-left-color:#4dd9f6}
+.tpl-card.tp-amber{border-left-color:#fbbf24}
+.tpl-card.tp-green{border-left-color:#34d399}
+.tpl-card.tp-purple{border-left-color:#a78bfa}
+.tpl-card h4{font-size:0.85rem;font-weight:700;margin-bottom:4px}
+.tpl-card .tpl-path{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#545a72;margin-bottom:6px}
+.tpl-card p{font-size:0.72rem;color:#949aae;line-height:1.5}
+.tpl-card .tpl-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.tpl-tag{padding:2px 8px;border-radius:6px;font-size:0.55rem;background:rgba(30,34,53,0.5);color:#545a72;font-weight:500}
+.cat-section{margin-bottom:32px}
+.cat-header{font-size:1rem;font-weight:700;margin-bottom:12px;color:#949aae;display:flex;align-items:center;gap:8px}
+.cat-header .ch-dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+@media(max-width:768px){
+  .hero{padding:60px 20px 24px}
+  .content{padding:0 16px 40px}
+  .tpl-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="main.html"><span class="nav-logo-icon">⟨/⟩</span><div><span class="nav-logo-text">UCAS</span><span class="nav-logo-sub">Templates</span></div></a>
+  <ul class="nav-links">
+    <li><a href="main.html">Home</a></li><li><a href="search.html">Search</a></li>
+    <li><a href="templates.html" class="active">Templates</a></li>
+    <li><a href="index.html">Explorer →</a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <div class="hero-badge">ISO/IEC 26514 · Standardized Artefacts</div>
+  <h1>Templates <span>Library</span></h1>
+  <p>Document templates for every artefact type in the UCAS repository, ensuring consistency and ISO/IEC 26514 conformance.</p>
+</div>
+<div class="content" id="tplContent"></div>
+<script>
+(function(){
+  const CATEGORIES=[
+    {k:'governance',l:'Governance',d:'#5b8def',
+     items:[
+       {t:'Charter Template',p:'templates/governance/CHARTER.md',d:'Template for project charter documents.',tags:['Governance','Charter']},
+       {t:'Policy Template',p:'templates/governance/POLICY.md',d:'Template for governance policy documents.',tags:['Governance','Policy']},
+       {t:'Decision Template',p:'templates/governance/DECISION.md',d:'Template for recording governance decisions.',tags:['Governance','Decision']},
+       {t:'Meeting Minutes',p:'templates/governance/MEETING_MINUTES.md',d:'Template for governance meeting minutes.',tags:['Governance','Meeting']}
+     ]},
+    {k:'spec',l:'Specification',d:'#34d399',
+     items:[
+       {t:'Specification Template',p:'templates/spec/SPECIFICATION.md',d:'Template for formal specification documents.',tags:['Spec','Formal']},
+       {t:'Interface Template',p:'templates/spec/INTERFACE.md',d:'Template for interface specification documents.',tags:['Spec','Interface']},
+       {t:'Data Model Template',p:'templates/spec/DATA_MODEL.md',d:'Template for data model definitions.',tags:['Spec','Data']}
+     ]},
+    {k:'quality',l:'Quality',d:'#4dd9f6',
+     items:[
+       {t:'Quality Record',p:'templates/quality/QUALITY_RECORD.md',d:'Template for quality management records.',tags:['Quality','Record']},
+       {t:'Audit Report',p:'templates/quality/AUDIT_REPORT.md',d:'Template for internal audit reports.',tags:['Quality','Audit']},
+       {t:'Non-Conformance',p:'templates/quality/NON_CONFORMANCE.md',d:'Template for non-conformance reports.',tags:['Quality','NC']}
+     ]},
+    {k:'risk',l:'Risk',d:'#fbbf24',
+     items:[
+       {t:'Risk Register Entry',p:'templates/risk/RISK_ENTRY.md',d:'Template for individual risk register entries.',tags:['Risk','Register']},
+       {t:'Risk Assessment',p:'templates/risk/RISK_ASSESSMENT.md',d:'Template for detailed risk assessments.',tags:['Risk','Assessment']},
+       {t:'Treatment Plan',p:'templates/risk/TREATMENT_PLAN.md',d:'Template for risk treatment plans.',tags:['Risk','Treatment']}
+     ]},
+    {k:'architecture',l:'Architecture',d:'#a78bfa',
+     items:[
+       {t:'Architecture Decision',p:'templates/architecture/ADR.md',d:'Template for Architectural Decision Records.',tags:['Architecture','ADR']},
+       {t:'Component Spec',p:'templates/architecture/COMPONENT.md',d:'Template for component specifications.',tags:['Architecture','Component']},
+       {t:'Interface Contract',p:'templates/architecture/INTERFACE.md',d:'Template for interface contract definitions.',tags:['Architecture','Interface']}
+     ]},
+    {k:'general',l:'General',d:'#545a72',
+     items:[
+       {t:'Document Header',p:'templates/general/DOCUMENT_HEADER.md',d:'Standard document header with ISO 26514 metadata.',tags:['General','Header']},
+       {t:'README Template',p:'templates/general/README.md',d:'Template for directory README files.',tags:['General','README']},
+       {t:'Index Template',p:'templates/general/INDEX.md',d:'Template for index documents.',tags:['General','Index']}
+     ]}
+  ];
+
+  const $=(s)=>document.querySelector(s);
+  const colors={tp:'blue',tp:'cyan',tp:'amber',tp:'green',tp:'purple'};
+  const cls={governance:'tp-blue',spec:'tp-green',quality:'tp-cyan',risk:'tp-amber',architecture:'tp-purple',general:'tp-blue'};
+
+  function build(){
+    const c=$('#tplContent');
+    c.innerHTML=CATEGORIES.map(cat=>{
+      const cl=cls[cat.k]||'tp-blue';
+      return `<div class="cat-section">
+        <div class="cat-header"><span class="ch-dot" style="background:${cat.d}"></span>${cat.l}</div>
+        <div class="tpl-grid">${cat.items.map(i=>
+          `<div class="tpl-card ${cl}">
+            <h4>${i.t}</h4>
+            <div class="tpl-path">${i.p}</div>
+            <p>${i.d}</p>
+            <div class="tpl-tags">${i.tags.map(t=>`<span class="tpl-tag">${t}</span>`).join('')}</div>
+          </div>`
+        ).join('')}</div>
+      </div>`;
+    }).join('');
+    anime({targets:'.cat-section',opacity:[0,1],translateY:[15,0],delay:anime.stagger(80),easing:'easeOutExpo',duration:600,begin:function(){
+      anime({targets:'.tpl-card',opacity:[0,1],translateY:[10,0],delay:anime.stagger(30),easing:'easeOutExpo',duration:400});
+    }});
+  }
+
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+<script src="nav-logo-anime.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCAS — Documentation Viewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:#06080c;color:#e8eaed;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#06080c}
+::-webkit-scrollbar-thumb{background:#1e2235;border-radius:10px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(6,8,12,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5)}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#e8eaed}
+.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:#4dd9f6;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid rgba(77,217,246,0.2);background:rgba(77,217,246,0.05)}
+.nav-logo-text{font-weight:700;font-size:0.85rem}
+.nav-logo-sub{font-size:0.55rem;color:#545a72;text-transform:uppercase;letter-spacing:0.08em;display:block;margin-top:-1px}
+.nav-links{display:flex;align-items:center;gap:12px;list-style:none}
+.nav-links a{text-decoration:none;color:#949aae;font-size:0.72rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:#4dd9f6}
+.nav-cta{padding:5px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(77,217,246,0.12),rgba(91,141,239,0.12));border:1px solid rgba(77,217,246,0.2);color:#4dd9f6;font-size:0.7rem;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:5px}
+.nav-cta:hover{background:linear-gradient(135deg,rgba(77,217,246,0.2),rgba(91,141,239,0.2))}
+#app{display:flex;padding-top:54px;height:100vh}
+#sidebar{width:300px;min-width:300px;background:rgba(17,19,24,0.95);border-right:1px solid rgba(30,34,53,0.5);display:flex;flex-direction:column;overflow:hidden}
+.sidebar-header{padding:14px 16px;border-bottom:1px solid rgba(30,34,53,0.5)}
+.sidebar-header h3{font-size:0.78rem;font-weight:600;color:#949aae;text-transform:uppercase;letter-spacing:0.06em}
+.sidebar-header p{font-size:0.65rem;color:#545a72;margin-top:2px}
+#docTree{flex:1;overflow-y:auto;padding:6px 8px}
+#docTree::-webkit-scrollbar{width:3px}
+.tree-item{padding:6px 10px;border-radius:6px;cursor:pointer;font-size:0.78rem;display:flex;align-items:center;gap:6px;transition:all 0.2s}
+.tree-item:hover{background:rgba(30,34,53,0.5)}
+.tree-item.active{background:rgba(77,217,246,0.08);color:#4dd9f6}
+.tree-item .ti{font-size:0.7rem;flex-shrink:0}
+.tree-item .tn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree-depth-1{padding-left:24px}
+.tree-depth-2{padding-left:40px}
+#mainContent{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+#docHeader{padding:14px 24px;border-bottom:1px solid rgba(30,34,53,0.5);display:flex;align-items:center;justify-content:space-between;background:rgba(17,19,24,0.5)}
+#docPath{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#4dd9f6}
+#docMeta{display:flex;gap:10px}
+.doc-meta-item{font-size:0.62rem;color:#545a72}
+.doc-meta-item strong{color:#949aae;font-weight:600}
+#docBody{flex:1;overflow-y:auto;padding:24px 32px}
+#docBody::-webkit-scrollbar{width:4px}
+#docBody::-webkit-scrollbar-thumb{background:#1e2235;border-radius:10px}
+#docBody pre{font-family:'JetBrains Mono',monospace;font-size:0.75rem;line-height:1.7;color:#d4d6da;white-space:pre-wrap;word-break:break-word}
+.doc-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:#545a72;text-align:center;padding:40px}
+.doc-placeholder .dp-icon{font-size:2.5rem;margin-bottom:12px;opacity:0.3}
+.doc-placeholder h3{font-size:1rem;font-weight:600;color:#949aae;margin-bottom:6px}
+.doc-placeholder p{font-size:0.8rem;max-width:360px;line-height:1.6}
+.doc-placeholder .dp-badge{padding:4px 12px;border-radius:12px;background:rgba(77,217,246,0.06);border:1px solid rgba(77,217,246,0.12);font-size:0.6rem;color:#4dd9f6;margin-top:12px;text-transform:uppercase;letter-spacing:0.06em}
+.empty-state{display:none}
+.loading{display:flex;align-items:center;gap:8px;color:#545a72;font-size:0.82rem;padding:20px;justify-content:center}
+.spinner{width:14px;height:14px;border:2px solid rgba(30,34,53,0.8);border-top-color:#4dd9f6;border-radius:50%;animation:spin 0.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:768px){
+  #sidebar{position:fixed;top:54px;left:0;bottom:0;z-index:100;transform:translateX(-100%);transition:transform 0.3s}
+  #sidebar.open{transform:translateX(0)}
+  #mainContent{padding-top:0}
+  #docBody{padding:16px}
+  #menuBtn{display:flex!important}
+}
+#menuBtn{display:none;background:none;border:none;color:#949aae;cursor:pointer;padding:4px}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="main.html"><span class="nav-logo-icon">⟨/⟩</span><div><span class="nav-logo-text">UCAS</span><span class="nav-logo-sub">Documentation</span></div></a>
+  <ul class="nav-links">
+    <li><a href="main.html">Home</a></li>
+    <li><a href="index.html">Explorer</a></li>
+    <li><a href="docs.html" style="color:#4dd9f6">Docs</a></li>
+    <li><a href="index.html" class="nav-cta">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Explorer
+    </a></li>
+  </ul>
+  <button id="menuBtn" onclick="document.getElementById('sidebar').classList.toggle('open')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+  </button>
+</nav>
+<div id="app">
+  <aside id="sidebar">
+    <div class="sidebar-header"><h3>Documents</h3><p>Browse UCAS documentation tree</p></div>
+    <div id="docTree"></div>
+  </aside>
+  <main id="mainContent">
+    <div id="docHeader">
+      <span id="docPath">Select a document</span>
+      <div id="docMeta"></div>
+    </div>
+    <div id="docBody"></div>
+  </main>
+</div>
+<script>
+(function(){
+  const DOCS = [
+    {n:'README.md',p:'README.md',l:'root'},{n:'CHANGELOG.md',p:'CHANGELOG.md',l:'root'},{n:'LICENSE',p:'LICENSE',l:'root'},
+    {n:'INDEX.md',p:'foundation/00_INDEX.md',l:'Foundation'},{n:'01_MANIFESTO.md',p:'foundation/01_MANIFESTO.md',l:'Foundation'},{n:'02_VISION.md',p:'foundation/02_VISION.md',l:'Foundation'},{n:'03_MISSION.md',p:'foundation/03_MISSION.md',l:'Foundation'},{n:'04_SCOPE.md',p:'foundation/04_SCOPE.md',l:'Foundation'},{n:'05_NON_GOALS.md',p:'foundation/05_NON_GOALS.md',l:'Foundation'},{n:'06_VALUES.md',p:'foundation/06_VALUES.md',l:'Foundation'},{n:'07_LONGEVITY.md',p:'foundation/07_LONGEVITY.md',l:'Foundation'},{n:'08_TERMINOLOGY.md',p:'foundation/08_TERMINOLOGY.md',l:'Foundation'},{n:'09_FAQ.md',p:'foundation/09_FAQ.md',l:'Foundation'},{n:'10_AXIOMS.md',p:'foundation/10_AXIOMS.md',l:'Foundation'},{n:'13_PRINCIPLES.md',p:'foundation/13_PRINCIPLES.md',l:'Foundation'},{n:'16_GLOSSARY.md',p:'foundation/16_GLOSSARY.md',l:'Foundation'},{n:'17_ONTOLOGY.md',p:'foundation/17_ONTOLOGY.md',l:'Foundation'},{n:'20_READING_ORDER.md',p:'foundation/20_READING_ORDER.md',l:'Foundation'},
+    {n:'INDEX.md',p:'governance/INDEX.md',l:'Governance'},{n:'CHARTER.md',p:'governance/CHARTER.md',l:'Governance'},{n:'ROLES.md',p:'governance/ROLES.md',l:'Governance'},{n:'DECISION_PROCESS.md',p:'governance/DECISION_PROCESS.md',l:'Governance'},{n:'CONTRIBUTING_GUIDE.md',p:'governance/CONTRIBUTING_GUIDE.md',l:'Governance'},
+    {n:'OVERVIEW.md',p:'architecture/OVERVIEW.md',l:'Architecture'},{n:'LAYERS.md',p:'architecture/LAYERS.md',l:'Architecture'},{n:'MODULES.md',p:'architecture/MODULES.md',l:'Architecture'},{n:'COMPONENTS.md',p:'architecture/COMPONENTS.md',l:'Architecture'},{n:'DATA_FLOW.md',p:'architecture/DATA_FLOW.md',l:'Architecture'},{n:'CONTROL_FLOW.md',p:'architecture/CONTROL_FLOW.md',l:'Architecture'},{n:'SECURITY.md',p:'architecture/SECURITY.md',l:'Architecture'},
+    {n:'INDEX.md',p:'specification/INDEX.md',l:'Specification'},
+    {n:'README.md',p:'templates/README.md',l:'Templates'},{n:'adr/TEMPLATE.md',p:'templates/adr/TEMPLATE.md',l:'Templates'},{n:'proposal/TEMPLATE.md',p:'templates/proposal/TEMPLATE.md',l:'Templates'},{n:'checklist/TEMPLATE.md',p:'templates/checklist/TEMPLATE.md',l:'Templates'},
+    {n:'INDEX.md',p:'adr/INDEX.md',l:'ADR'},{n:'TEMPLATE.md',p:'adr/TEMPLATE.md',l:'ADR'},
+    {n:'INDEX.md',p:'knowledge/INDEX.md',l:'Knowledge'},{n:'INDEX.md',p:'ai/INDEX.md',l:'AI'},
+    {n:'QUALITY_POLICY.md',p:'quality/QUALITY_POLICY.md',l:'Quality (ISO 9001)'},{n:'QUALITY_MANUAL.md',p:'quality/QUALITY_MANUAL.md',l:'Quality (ISO 9001)'},{n:'INTERNAL_AUDIT.md',p:'quality/INTERNAL_AUDIT.md',l:'Quality (ISO 9001)'},{n:'CAPA_PROCEDURE.md',p:'quality/CAPA_PROCEDURE.md',l:'Quality (ISO 9001)'},{n:'CONTINUAL_IMPROVEMENT.md',p:'quality/CONTINUAL_IMPROVEMENT.md',l:'Quality (ISO 9001)'},
+    {n:'DOCUMENTATION_POLICY.md',p:'documentation/DOCUMENTATION_POLICY.md',l:'Documentation (ISO 26514)'},{n:'DOCUMENTATION_STYLE_GUIDE.md',p:'documentation/DOCUMENTATION_STYLE_GUIDE.md',l:'Documentation (ISO 26514)'},{n:'DOCUMENTATION_CHECKLIST.md',p:'documentation/DOCUMENTATION_CHECKLIST.md',l:'Documentation (ISO 26514)'},
+    {n:'LIFECYCLE_MODEL.md',p:'lifecycle/LIFECYCLE_MODEL.md',l:'Lifecycle (ISO 12207)'},{n:'TECHNICAL_PROCESSES.md',p:'lifecycle/TECHNICAL_PROCESSES.md',l:'Lifecycle (ISO 12207)'},{n:'VERIFICATION_PROCESS.md',p:'lifecycle/VERIFICATION_PROCESS.md',l:'Lifecycle (ISO 12207)'},{n:'VALIDATION_PROCESS.md',p:'lifecycle/VALIDATION_PROCESS.md',l:'Lifecycle (ISO 12207)'},
+    {n:'RISK_POLICY.md',p:'risk/RISK_POLICY.md',l:'Risk (ISO 31000)'},{n:'RISK_FRAMEWORK.md',p:'risk/RISK_FRAMEWORK.md',l:'Risk (ISO 31000)'},{n:'RISK_REGISTER_TEMPLATE.md',p:'risk/RISK_REGISTER_TEMPLATE.md',l:'Risk (ISO 31000)'},
+    {n:'INDEX.md',p:'profiles/INDEX.md',l:'Profiles'},{n:'INDEX.md',p:'examples/INDEX.md',l:'Examples'},{n:'INDEX.md',p:'tooling/INDEX.md',l:'Tooling'},{n:'INDEX.md',p:'tests/INDEX.md',l:'Tests'}
+  ];
+  const LAYERS = [...new Set(DOCS.map(d=>d.l))];
+  let currentDoc=null;
+  const $=(s,p)=>(p||document).querySelector(s);
+  const $$=(s,p)=>[...(p||document).querySelectorAll(s)];
+  function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+  function buildTree(){
+    const tree=$('#docTree');
+    let html='';
+    LAYERS.forEach(layer=>{
+      const docs=DOCS.filter(d=>d.l===layer);
+      html+=`<div class="tree-item" style="font-weight:600;color:#949aae;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;padding:8px 10px 2px;cursor:default">${layer}</div>`;
+      docs.forEach(d=>{
+        html+=`<div class="tree-item tree-depth-1" data-path="${d.p}">
+          <span class="ti">📄</span>
+          <span class="tn">${d.n}</span>
+        </div>`;
+      });
+    });
+    tree.innerHTML=html;
+    $$('.tree-item[data-path]',tree).forEach(el=>{
+      el.addEventListener('click',()=>loadDoc(el.dataset.path));
+    });
+    anime({targets:'#docTree .tree-item',opacity:[0,1],translateY:[6,0],delay:anime.stagger(12),easing:'easeOutExpo',duration:500});
+  }
+  function loadDoc(path){
+    currentDoc=path;
+    $$('.tree-item[data-path]').forEach(el=>el.classList.toggle('active',el.dataset.path===path));
+    const doc=DOCS.find(d=>d.p===path);
+    $('#docPath').textContent=path;
+    if(doc){
+      $('#docMeta').innerHTML=`<span class="doc-meta-item"><strong>Layer:</strong> ${doc.l}</span><span class="doc-meta-item"><strong>File:</strong> ${doc.n}</span>`;
+    }
+    const body=$('#docBody');
+    body.innerHTML=`<div class="loading"><span class="spinner"></span> Loading...</div>`;
+    fetch(path).then(r=>{if(!r.ok)throw Error();return r.text()})
+      .then(text=>{
+        const lines=text.split('\n');
+        body.innerHTML=`<pre>${esc(text)}</pre>`;
+        anime({targets:'#docBody pre',opacity:[0,1],translateY:[8,0],easing:'easeOutExpo',duration:400});
+      })
+      .catch(()=>{
+        body.innerHTML=`<div class="doc-placeholder"><div class="dp-icon">📄</div><h3>Preview Unavailable</h3><p>This file cannot be previewed. Open it directly in the repository.</p></div>`;
+      });
+  }
+  function init(){
+    buildTree();
+    // Load first doc
+    if(DOCS.length>0) loadDoc(DOCS[0].p);
+    anime({targets:'#sidebar,.sidebar-header',opacity:[0,1],duration:600,easing:'easeOutExpo'});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script src="nav-logo-anime.js"></script>
+</body>
+</html>

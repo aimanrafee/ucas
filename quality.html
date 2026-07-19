@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCAS — Quality Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:#06080c;color:#e8eaed;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#06080c}
+::-webkit-scrollbar-thumb{background:#1e2235;border-radius:10px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(6,8,12,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5)}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#e8eaed}
+.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:#4dd9f6;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid rgba(77,217,246,0.2)}
+.nav-logo-text{font-weight:700;font-size:0.85rem}
+.nav-links{display:flex;align-items:center;gap:16px;list-style:none}
+.nav-links a{text-decoration:none;color:#949aae;font-size:0.72rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:#4dd9f6}
+.nav-links a.active{color:#4dd9f6}
+.hero{padding:80px 32px 40px;text-align:center;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-block;padding:4px 14px;border-radius:16px;font-size:0.6rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.2);color:#34d399;margin-bottom:12px}
+.hero h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,#34d399,#5b8def);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:0.85rem;color:#949aae;max-width:600px;margin:0 auto 20px;line-height:1.7}
+.content{max-width:1200px;margin:0 auto;padding:0 32px 60px}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.q-card{padding:18px;border-radius:12px;background:rgba(17,19,24,0.8);border:1px solid rgba(30,34,53,0.6);border-top:3px solid;transition:all 0.3s;cursor:default}
+.q-card:hover{transform:translateY(-2px)}
+.q-card.q-green{border-top-color:#34d399}
+.q-card.q-blue{border-top-color:#5b8def}
+.q-card.q-amber{border-top-color:#fbbf24}
+.q-card.q-purple{border-top-color:#a78bfa}
+.q-card h4{font-size:0.85rem;font-weight:700;margin-bottom:4px}
+.q-card .q-path{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#545a72;margin-bottom:6px}
+.q-card p{font-size:0.72rem;color:#949aae;line-height:1.5}
+.metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:30px}
+.metric{padding:16px;border-radius:10px;background:rgba(17,19,24,0.6);border:1px solid rgba(30,34,53,0.4);text-align:center}
+.metric .m-value{font-size:1.2rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:#34d399}
+.metric .m-label{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.06em;color:#545a72;margin-top:4px}
+.section-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:#949aae}
+.q-section{margin-bottom:36px}
+@media(max-width:768px){
+  .hero{padding:60px 20px 24px}
+  .content{padding:0 16px 40px}
+  .q-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="main.html"><span class="nav-logo-icon">⟨/⟩</span><div><span class="nav-logo-text">UCAS</span><span class="nav-logo-sub">Quality</span></div></a>
+  <ul class="nav-links">
+    <li><a href="main.html">Home</a></li><li><a href="spec.html">Spec</a></li>
+    <li><a href="quality.html" class="active">Quality</a></li>
+    <li><a href="index.html">Explorer →</a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <div class="hero-badge">ISO 9001 · ISO/IEC 25010 · ISO/IEC 26514</div>
+  <h1>Quality <span>Management</span></h1>
+  <p>Quality objectives, metrics, processes, audit records, and continuous improvement aligned with ISO 9001.</p>
+</div>
+<div class="content">
+  <div class="section-title">Key Quality <span style="color:#545a72">Metrics</span></div>
+  <div class="metrics" id="metricsRow">
+    <div class="metric"><div class="m-value" id="docCompliance">0%</div><div class="m-label">Doc Compliance</div></div>
+    <div class="metric"><div class="m-value" id="specCov">0%</div><div class="m-label">Spec Coverage</div></div>
+    <div class="metric"><div class="m-value" id="adrCov">0%</div><div class="m-label">ADR Coverage</div></div>
+    <div class="metric"><div class="m-value" id="maturity">0</div><div class="m-label">Maturity Score</div></div>
+  </div>
+  <div class="q-section">
+    <div class="section-title">Quality <span style="color:#545a72">Documents</span></div>
+    <div class="q-grid" id="qGrid"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const DOCS=[
+    {t:'Quality Manual',p:'quality/QUALITY_MANUAL.md',c:'q-green',d:'Quality management system manual aligned with ISO 9001:2015 requirements.'},
+    {t:'Quality Policy',p:'quality/QUALITY_POLICY.md',c:'q-blue',d:'Formal quality policy statement and quality objectives for the UCAS project.'},
+    {t:'QA Plan',p:'quality/QA_PLAN.md',c:'q-amber',d:'Quality assurance plan covering audits, reviews, and process compliance verification.'},
+    {t:'QC Procedures',p:'quality/QC_PROCEDURES.md',c:'q-purple',d:'Quality control procedures for document review, approval, and artefact validation.'},
+    {t:'Metrics',p:'quality/METRICS.md',c:'q-green',d:'Quality metrics definitions, targets, thresholds, and measurement methods.'},
+    {t:'Audits',p:'quality/AUDITS.md',c:'q-blue',d:'Internal and external audit records, findings, and corrective actions.'},
+    {t:'Improvement',p:'quality/IMPROVEMENT.md',c:'q-amber',d:'Continuous improvement records covering corrective and preventive actions.'},
+    {t:'Training',p:'quality/TRAINING.md',c:'q-purple',d:'Quality training materials, competence records, and awareness programs.'}
+  ];
+  const $=(s)=>document.querySelector(s);
+  function animateMetric(id,target,suffix=''){
+    const el=document.getElementById(id);if(!el)return;
+    const s=performance.now();
+    function tick(n){const p=Math.min((n-s)/1200,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e)+(target>0?suffix:'');if(p<1)requestAnimationFrame(tick)}
+    requestAnimationFrame(tick);
+  }
+  function buildGrid(){
+    const g=$('#qGrid');
+    g.innerHTML=DOCS.map(d=>
+      `<div class="q-card ${d.c}">
+        <h4>${d.t}</h4>
+        <div class="q-path">${d.p}</div>
+        <p>${d.d}</p>
+      </div>`
+    ).join('');
+    anime({targets:'.q-card',opacity:[0,1],translateY:[12,0],delay:anime.stagger(50),easing:'easeOutExpo',duration:500});
+  }
+  function init(){
+    buildGrid();
+    animateMetric('docCompliance',65,'%');
+    animateMetric('specCov',30,'%');
+    animateMetric('adrCov',45,'%');
+    animateMetric('maturity',2);
+    anime({targets:'.metric',opacity:[0,1],translateY:[10,0],delay:anime.stagger(80),easing:'easeOutExpo',duration:500});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script src="nav-logo-anime.js"></script>
+</body>
+</html>

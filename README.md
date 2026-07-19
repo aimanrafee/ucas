@@ -134,7 +134,15 @@ UCAS/
 │
 ├── references/
 │
-└── assets/
+├── assets/
+│
+├── quality/
+│
+├── documentation/
+│
+├── lifecycle/
+│
+├── risk/
 ```
 
 Each directory serves a distinct purpose and is expected to evolve independently while remaining traceable to the project's foundational principles.

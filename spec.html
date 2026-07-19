@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCAS — Specification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:#06080c;color:#e8eaed;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#06080c}
+::-webkit-scrollbar-thumb{background:#1e2235;border-radius:10px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(6,8,12,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5)}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#e8eaed}
+.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:#4dd9f6;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid rgba(77,217,246,0.2)}
+.nav-logo-text{font-weight:700;font-size:0.85rem}
+.nav-links{display:flex;align-items:center;gap:16px;list-style:none}
+.nav-links a{text-decoration:none;color:#949aae;font-size:0.72rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:#4dd9f6}
+.nav-links a.active{color:#4dd9f6}
+.hero{padding:80px 32px 40px;text-align:center;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-block;padding:4px 14px;border-radius:16px;font-size:0.6rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.2);color:#34d399;margin-bottom:12px}
+.hero h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,#34d399,#5b8def);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:0.85rem;color:#949aae;max-width:600px;margin:0 auto 20px;line-height:1.7}
+.content{max-width:1200px;margin:0 auto;padding:0 32px 60px}
+.spec-tabs{display:flex;gap:4px;margin-bottom:20px;border-bottom:1px solid rgba(30,34,53,0.5);padding-bottom:0;flex-wrap:wrap}
+.spec-tab{padding:10px 18px;border-radius:8px 8px 0 0;font-size:0.75rem;font-weight:500;color:#545a72;cursor:pointer;transition:all 0.3s;border:none;background:transparent}
+.spec-tab:hover{color:#e8eaed;background:rgba(30,34,53,0.3)}
+.spec-tab.active{color:#34d399;background:rgba(52,211,153,0.05);border-bottom:2px solid #34d399}
+.spec-panel{display:none}
+.spec-panel.active{display:block}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.spec-item{padding:14px 16px;border-radius:10px;background:rgba(17,19,24,0.8);border:1px solid rgba(30,34,53,0.5);border-left:3px solid;transition:all 0.3s;cursor:default}
+.spec-item:hover{transform:translateY(-2px)}
+.spec-item.s-green{border-left-color:#34d399}
+.spec-item.s-blue{border-left-color:#5b8def}
+.spec-item.s-amber{border-left-color:#fbbf24}
+.spec-item.s-purple{border-left-color:#a78bfa}
+.spec-item.s-cyan{border-left-color:#4dd9f6}
+.spec-item h4{font-size:0.82rem;font-weight:600;margin-bottom:4px}
+.spec-item .si-path{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#545a72;margin-bottom:4px}
+.spec-item p{font-size:0.7rem;color:#949aae;line-height:1.5}
+.spec-item .si-status{font-size:0.55rem;padding:2px 8px;border-radius:8px;font-weight:600;display:inline-block;margin-top:4px}
+.si-status.draft{background:rgba(91,141,239,0.1);color:#5b8def;border:1px solid rgba(91,141,239,0.2)}
+.si-status.ratified{background:rgba(52,211,153,0.1);color:#34d399;border:1px solid rgba(52,211,153,0.2)}
+.section-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:#949aae}
+@media(max-width:768px){
+  .hero{padding:60px 20px 24px}
+  .content{padding:0 16px 40px}
+  .spec-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="main.html"><span class="nav-logo-icon">⟨/⟩</span><div><span class="nav-logo-text">UCAS</span><span class="nav-logo-sub">Specification</span></div></a>
+  <ul class="nav-links">
+    <li><a href="main.html">Home</a></li><li><a href="adr.html">ADR</a></li>
+    <li><a href="spec.html" class="active">Spec</a></li>
+    <li><a href="index.html">Explorer →</a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <div class="hero-badge">Specification · ISO/IEC 26514 Aligned</div>
+  <h1>Specification <span>Documents</span></h1>
+  <p>Formal specification documents defining the UCAS architecture, interfaces, components, and conformance requirements.</p>
+</div>
+<div class="content">
+  <div class="spec-tabs" id="specTabs"></div>
+  <div id="specPanels"></div>
+</div>
+<script>
+(function(){
+  const CATEGORIES=[
+    {k:'all',l:'All'},{k:'core',l:'Core Specs'},{k:'interface',l:'Interfaces'},{k:'process',l:'Processes'},{k:'reference',l:'References'}
+  ];
+  const ITEMS=[
+    {t:'Architecture Specification',p:'spec/architecture/ARCHITECTURE.md',c:'core',s:'draft',d:'Formal specification of UCAS architecture, components, and their relationships.',cl:'s-green'},
+    {t:'Governance Specification',p:'spec/governance/GOVERNANCE.md',c:'core',s:'draft',d:'Governance model specification including roles, decision processes, and authority.',cl:'s-blue'},
+    {t:'Interface Specification',p:'spec/interfaces/INTERFACES.md',c:'interface',s:'draft',d:'Contractual interface definitions between UCAS subsystems and external systems.',cl:'s-cyan'},
+    {t:'Data Model Specification',p:'spec/data/DATA_MODEL.md',c:'core',s:'draft',d:'Core data model, entity definitions, relationships, and constraints.',cl:'s-green'},
+    {t:'Process Specification',p:'spec/process/PROCESS.md',c:'process',s:'draft',d:'Standard processes for lifecycle management, quality assurance, and governance.',cl:'s-purple'},
+    {t:'Conformance Specification',p:'spec/conformance/CONFORMANCE.md',c:'reference',s:'draft',d:'Conformance criteria, test assertions, and certification requirements.',cl:'s-amber'},
+    {t:'Quality Specification',p:'spec/quality/QUALITY.md',c:'process',s:'draft',d:'Quality metrics, targets, and measurement specifications following ISO 9001.',cl:'s-purple'},
+    {t:'Risk Specification',p:'spec/risk/RISK.md',c:'process',s:'draft',d:'Risk assessment methodology and treatment specifications aligned to ISO 31000.',cl:'s-purple'},
+    {t:'Lifecycle Specification',p:'spec/lifecycle/LIFECYCLE.md',c:'process',s:'draft',d:'Lifecycle process definitions aligned with ISO/IEC 12207.',cl:'s-purple'},
+    {t:'Security Specification',p:'spec/security/SECURITY.md',c:'core',s:'draft',d:'Security architecture specification including threat model and controls.',cl:'s-green'}
+  ];
+  const $=(s)=>document.querySelector(s);
+  function renderTabs(){
+    const tabs=$('#specTabs');
+    tabs.innerHTML=CATEGORIES.map(c=>
+      `<button class="spec-tab${c.k==='all'?' active':''}" data-cat="${c.k}">${c.l}</button>`
+    ).join('');
+    tabs.addEventListener('click',function(e){
+      const b=e.target.closest('.spec-tab');if(!b)return;
+      $$('.spec-tab').forEach(t=>t.classList.remove('active'));
+      b.classList.add('active');
+      renderItems(b.dataset.cat);
+    });
+  }
+  const $$=(s)=>[...document.querySelectorAll(s)];
+  function renderItems(cat='all'){
+    const panel=$('#specPanels');
+    const filtered=cat==='all'?ITEMS:ITEMS.filter(i=>i.c===cat);
+    panel.innerHTML=`<div class="spec-grid">${filtered.map(i=>
+      `<div class="spec-item ${i.cl}">
+        <h4>${i.t}</h4>
+        <div class="si-path">${i.p}</div>
+        <p>${i.d}</p>
+        <span class="si-status ${i.s}">${i.s}</span>
+      </div>`
+    ).join('')}</div>`;
+    anime({targets:'.spec-item',opacity:[0,1],translateY:[12,0],delay:anime.stagger(40),easing:'easeOutExpo',duration:500});
+  }
+  function init(){renderTabs();renderItems()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script src="nav-logo-anime.js"></script>
+</body>
+</html>

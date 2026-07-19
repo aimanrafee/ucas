@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCAS — Dependency Graph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:#06080c;color:#e8eaed;overflow:hidden;height:100vh}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:rgba(6,8,12,0.75);backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5)}
+.nav-logo{display:flex;align-items:center;gap:6px;text-decoration:none;color:#e8eaed}
+.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:800;color:#4dd9f6;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:5px;border:1px solid rgba(77,217,246,0.2)}
+.nav-links{display:flex;align-items:center;gap:12px}
+.nav-links a{text-decoration:none;color:#949aae;font-size:0.68rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:#4dd9f6}
+.nav-links a.active{color:#4dd9f6}
+body>canvas{display:block;width:100vw;height:100vh;cursor:grab}
+body>canvas:active{cursor:grabbing}
+.tooltip{position:fixed;padding:10px 14px;border-radius:8px;background:rgba(17,19,24,0.95);border:1px solid rgba(30,34,53,0.6);font-size:0.72rem;pointer-events:none;z-index:2000;display:none;max-width:220px;backdrop-filter:blur(10px)}
+.tooltip .tt-name{font-weight:600;color:#e8eaed;margin-bottom:2px}
+.tooltip .tt-status{font-size:0.6rem;color:#545a72}
+.legend{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:16px;padding:10px 18px;border-radius:10px;background:rgba(17,19,24,0.85);backdrop-filter:blur(10px);border:1px solid rgba(30,34,53,0.4);z-index:100}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:0.6rem;color:#949aae}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="main.html"><span class="nav-logo-icon">⟨/⟩</span><span style="font-weight:700;font-size:0.78rem">UCAS</span><span style="font-size:0.65rem;color:#545a72;margin-left:2px">Graph</span></a>
+  <div class="nav-links">
+    <a href="main.html">Home</a><a href="architecture.html">Architecture</a>
+    <a href="graph.html" class="active">Graph</a><a href="index.html">Explorer</a>
+  </div>
+</nav>
+<canvas id="gc"></canvas>
+<div class="tooltip" id="tip"><div class="tt-name" id="ttN"></div><div class="tt-status" id="ttS"></div><div id="ttD" style="color:#949aae;margin-top:4px;font-size:0.65rem"></div></div>
+<div class="legend">
+  <span class="legend-item"><span class="legend-dot" style="background:#5b8def"></span>Core</span>
+  <span class="legend-item"><span class="legend-dot" style="background:#fbbf24"></span>Planned</span>
+  <span class="legend-item"><span class="legend-dot" style="background:#a78bfa"></span>Future</span>
+  <span class="legend-item"><span class="legend-dot" style="background:rgba(30,34,53,0.6)"></span>Dependency</span>
+</div>
+<script>
+(function(){
+const c=document.getElementById('gc'),ctx=c.getContext('2d');
+const tip=document.getElementById('tip'),sm={core:'Core',planned:'Planned',future:'Future'};
+
+const ND=[
+['foundation','Foundation','core',16,'#5b8def'],
+['governance','Governance','core',14,'#5b8def'],
+['specification','Specification','planned',12,'#fbbf24'],
+['architecture','Architecture','core',15,'#5b8def'],
+['research','Research','core',13,'#5b8def'],
+['knowledge','Knowledge','planned',11,'#fbbf24'],
+['ai','AI Interface','planned',10,'#fbbf24'],
+['references','References','core',12,'#5b8def'],
+['adr','ADR Log','core',11,'#5b8def'],
+['profiles','Profiles','planned',10,'#fbbf24'],
+['certification','Certification','future',9,'#a78bfa'],
+['tooling','Tooling','planned',10,'#fbbf24'],
+['examples','Examples','planned',9,'#fbbf24'],
+['templates','Templates','core',11,'#5b8def'],
+['tests','Tests','planned',10,'#fbbf24'],
+['quality','Quality','planned',11,'#fbbf24'],
+['documentation','Documentation','planned',12,'#fbbf24'],
+['lifecycle','Lifecycle','planned',11,'#fbbf24'],
+['risk','Risk','planned',10,'#fbbf24'],
+['assets','Assets','core',8,'#5b8def']
+].map(a=>({id:a[0],l:a[1],s:a[2],r:a[3],c:a[4],ox:0,oy:0,x:0,y:0}));
+
+const ED=[
+['governance','foundation'],['specification','foundation'],['architecture','foundation'],
+['architecture','specification'],['research','foundation'],['knowledge','research'],
+['ai','knowledge'],['references','research'],['adr','architecture'],
+['profiles','specification'],['certification','profiles'],
+['tooling','architecture'],['examples','specification'],
+['templates','documentation'],['tests','quality'],
+['quality','governance'],['documentation','quality'],
+['lifecycle','architecture'],['risk','governance'],
+['assets','documentation']
+];
+
+const idm={};ND.forEach(n=>idm[n.id]=n);
+
+let W,H,ox=0,oy=0,drg=0,lx,ly,hv=null;
+const fp=[];
+ED.forEach(([s,t])=>{
+  for(let i=0;i<4;i++)fp.push({s,t,o:i/4,sz:1+Math.random()*1.2,al:0.2+Math.random()*0.5,x:0,y:0});
+});
+
+function sz(){
+  W=c.width=c.parentElement.clientWidth;
+  H=c.height=c.parentElement.clientHeight;
+  orb();
+}
+function orb(){
+  const cx=W/2+ox,cy=H/2+oy,R=Math.min(W,H)*0.28;
+  ND.forEach((n,i)=>{const a=i/ND.length*Math.PI*2;n.ox=cx+Math.cos(a)*R;n.oy=cy+Math.sin(a)*R});
+}
+
+function fpUp(t){
+  fp.forEach(p=>{
+    const sa=idm[p.s],ta=idm[p.t];
+    if(!sa||!ta)return;
+    let pr=(t*0.08+p.o)%1;
+    const sx=sa.ox,sy=sa.oy,tx=ta.ox,ty=ta.oy;
+    const dx=tx-sx,dy=ty-sy;
+    const mx=(sx+tx)/2+dy*0.3,my=(sy+ty)/2-dx*0.3;
+    if(pr<0.5){const u=pr*2;p.x=sx+(mx-sx)*u;p.y=sy+(my-sy)*u}
+    else{const u=pr*2-1;p.x=mx+(tx-mx)*u;p.y=my+(ty-my)*u}
+  });
+}
+
+function dr(t){
+  ctx.clearRect(0,0,W,H);
+  const cx=W/2+ox,cy=H/2+oy,Rm=Math.min(W,H)*0.28;
+
+  const bg=ctx.createRadialGradient(cx,cy,0,cx,cy,Rm*1.5);
+  bg.addColorStop(0,'rgba(77,217,246,0.03)');
+  bg.addColorStop(1,'rgba(6,8,12,0)');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+
+  for(let i=0;i<15;i++){
+    const ph=i*2.1+t*0.0006;
+    ctx.beginPath();
+    ctx.arc(W*(0.1+0.8*(0.5+0.5*Math.sin(ph))),H*(0.1+0.8*(0.5+0.5*Math.cos(ph*0.7))),0.7,0,Math.PI*2);
+    ctx.fillStyle=`rgba(77,217,246,${0.04+0.03*Math.sin(t*0.001+i)})`;ctx.fill();
+  }
+
+  ED.forEach(([s,t])=>{
+    const sa=idm[s],ta=idm[t];
+    if(!sa||!ta)return;
+    const sx=sa.ox,sy=sa.oy,tx=ta.ox,ty=ta.oy;
+    const mx=(sx+tx)/2+(ty-sy)*0.28,my=(sy+ty)/2-(tx-sx)*0.28;
+    ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(mx,my,tx,ty);
+    ctx.strokeStyle='rgba(30,34,53,0.3)';ctx.lineWidth=6;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(mx,my,tx,ty);
+    ctx.strokeStyle='rgba(91,141,239,0.08)';ctx.lineWidth=1.5;ctx.stroke();
+  });
+
+  fpUp(t);
+  fp.forEach(p=>{
+    ctx.beginPath();ctx.arc(p.x,p.y,p.sz,0,Math.PI*2);
+    ctx.fillStyle=`rgba(77,217,246,${p.al*(0.5+0.5*Math.sin(t*0.003+p.o*6))})`;ctx.fill();
+  });
+
+  ND.forEach(n=>{
+    const drf=4;
+    const x=n.ox+Math.sin(t*0.004+n.id.charCodeAt(0))*drf;
+    const y=n.oy+Math.cos(t*0.005+n.id.charCodeAt(1))*drf;
+    n.x=x;n.y=y;
+    const pu=0.5+0.5*Math.sin(t*0.002+n.id.charCodeAt(2));
+    const ih=hv===n.id;
+    const rad=n.r*(ih?1.15:1)*(0.95+0.05*pu);
+    const gl=ctx.createRadialGradient(x,y,rad*0.5,x,y,rad*1.6);
+    gl.addColorStop(0,`${n.c}${ih?'2e':'14'}`);gl.addColorStop(1,`${n.c}00`);
+    ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x,y,rad*1.6,0,Math.PI*2);ctx.fill();
+    const gr=ctx.createRadialGradient(x-2,y-2,0,x,y,rad);
+    const br=ih?1:0.5+0.5*pu;
+    gh=Math.round(br*200).toString(16).padStart(2,'0');
+    gl2=Math.round(br*50).toString(16).padStart(2,'0');
+    gr.addColorStop(0,n.c+gh);gr.addColorStop(1,n.c+gl2);
+    ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=n.c+Math.round(80+60*pu).toString(16).padStart(2,'0');
+    ctx.lineWidth=ih?2:1;ctx.stroke();
+    ctx.fillStyle=ih?'#fff':'#c8cce0';
+    ctx.font=`${Math.max(8,Math.min(12,n.r*0.65))}px Inter,sans-serif`;
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.l,x,y+1);
+  });
+  requestAnimationFrame(dr);
+}
+
+function nAt(e){
+  const r=c.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  for(let i=ND.length-1;i>=0;i--){
+    const n=ND[i],dx=mx-n.x,dy=my-n.y;
+    if(dx*dx+dy*dy<=n.r*n.r*2.5)return n;
+  }
+  return null;
+}
+
+c.addEventListener('mousedown',e=>{drg=1;lx=e.clientX;ly=e.clientY});
+window.addEventListener('mouseup',()=>{drg=0});
+window.addEventListener('mousemove',e=>{
+  if(drg){ox+=e.clientX-lx;oy+=e.clientY-ly;lx=e.clientX;ly=e.clientY;orb();return}
+  const n=nAt(e);hv=n?n.id:null;
+  c.style.cursor=n?'pointer':'grab';
+  if(n){tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';
+    document.getElementById('ttN').textContent=n.l;document.getElementById('ttS').textContent=sm[n.s]||n.s;
+    document.getElementById('ttD').textContent=`${ED.filter(e=>e[0]===n.id||e[1]===n.id).length} edges`}
+  else tip.style.display='none';
+});
+c.addEventListener('dblclick',e=>{const n=nAt(e);if(n)location.href=n.id+'.html'});
+window.addEventListener('resize',sz);
+
+sz();
+orb();
+ND.forEach(n=>{n.ox=W/2+(Math.random()-0.5)*10;n.oy=H/2+(Math.random()-0.5)*10});
+dr(performance.now());
+anime({targets:ND,duration:1500,delay:anime.stagger(30),easing:'easeOutExpo',
+  ox:function(n){const a=ND.indexOf(n)/ND.length*Math.PI*2,R=Math.min(W,H)*0.28;return W/2+ox+Math.cos(a)*R},
+  oy:function(n){const a=ND.indexOf(n)/ND.length*Math.PI*2,R=Math.min(W,H)*0.28;return H/2+oy+Math.sin(a)*R},
+  complete:function(){orb()}
+});
+})();
+</script>
+<script src="nav-logo-anime.js"></script>
+</body>
+</html>

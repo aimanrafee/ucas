@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCAS — Architecture Visualizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:#06080c;color:#e8eaed;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#06080c}
+::-webkit-scrollbar-thumb{background:#1e2235;border-radius:10px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(6,8,12,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5)}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#e8eaed}
+.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:#4dd9f6;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid rgba(77,217,246,0.2)}
+.nav-logo-text{font-weight:700;font-size:0.85rem}
+.nav-links{display:flex;align-items:center;gap:16px;list-style:none}
+.nav-links a{text-decoration:none;color:#949aae;font-size:0.72rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:#4dd9f6}
+.nav-links a.active{color:#4dd9f6}
+.hero{position:relative;padding:100px 32px 60px;text-align:center;overflow:hidden}
+#archCanvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero-content{position:relative;z-index:1}
+.hero-badge{display:inline-block;padding:4px 14px;border-radius:16px;font-size:0.6rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:rgba(77,217,246,0.08);border:1px solid rgba(77,217,246,0.2);color:#4dd9f6;margin-bottom:12px}
+.hero h1{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,#4dd9f6,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:0.85rem;color:#949aae;max-width:600px;margin:0 auto;line-height:1.7}
+.arch-content{max-width:1200px;margin:0 auto;padding:0 32px 60px}
+.layer-viz{display:flex;flex-direction:column;gap:6px;margin-bottom:40px}
+.layer-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;background:rgba(17,19,24,0.6);border:1px solid rgba(30,34,53,0.4);cursor:pointer;transition:all 0.3s}
+.layer-bar:hover{background:rgba(26,29,40,0.8);border-color:rgba(77,217,246,0.15)}
+.layer-bar .lb-num{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#545a72;width:24px;flex-shrink:0}
+.layer-bar .lb-fill{height:6px;border-radius:4px;flex:1;min-width:40px;transition:all 0.5s}
+.layer-bar .lb-fill.lb-core{background:linear-gradient(90deg,#5b8def,#4dd9f6)}
+.layer-bar .lb-fill.lb-planned{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.layer-bar .lb-fill.lb-future{background:linear-gradient(90deg,#a78bfa,#8b5cf6)}
+.layer-bar .lb-name{font-size:0.78rem;font-weight:500;width:120px;flex-shrink:0}
+.layer-bar .lb-status{font-size:0.55rem;padding:2px 8px;border-radius:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap}
+.lb-status.Core{background:rgba(91,141,239,0.12);color:#5b8def;border:1px solid rgba(91,141,239,0.25)}
+.lb-status.Planned{background:rgba(251,191,36,0.1);color:#fbbf24;border:1px solid rgba(251,191,36,0.2)}
+.lb-status.Future{background:rgba(167,139,250,0.1);color:#a78bfa;border:1px solid rgba(167,139,250,0.2)}
+.arch-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:20px}
+.arch-card{padding:18px;border-radius:12px;background:rgba(17,19,24,0.8);border:1px solid rgba(30,34,53,0.6);border-left:3px solid;cursor:default;transition:all 0.3s}
+.arch-card:hover{transform:translateY(-2px)}
+.arch-card.c-blue{border-left-color:#5b8def}
+.arch-card.c-cyan{border-left-color:#4dd9f6}
+.arch-card.c-amber{border-left-color:#fbbf24}
+.arch-card.c-green{border-left-color:#34d399}
+.arch-card.c-purple{border-left-color:#a78bfa}
+.arch-card h4{font-size:0.82rem;font-weight:600;margin-bottom:4px}
+.arch-card .ac-path{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#545a72;margin-bottom:6px}
+.arch-card p{font-size:0.72rem;color:#949aae;line-height:1.5}
+.arch-card a{color:#4dd9f6;font-size:0.68rem;text-decoration:none;display:inline-block;margin-top:6px}
+.arch-card a:hover{text-decoration:underline}
+.section-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:#949aae}
+@media(max-width:768px){
+  .hero{padding:70px 20px 40px}
+  .arch-content{padding:0 16px 40px}
+  .layer-bar .lb-name{width:80px;font-size:0.7rem}
+  .arch-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="main.html"><span class="nav-logo-icon">⟨/⟩</span><div><span class="nav-logo-text">UCAS</span><span class="nav-logo-sub">Architecture</span></div></a>
+  <ul class="nav-links">
+    <li><a href="main.html">Home</a></li><li><a href="governance.html">Governance</a></li>
+    <li><a href="architecture.html" class="active">Architecture</a></li>
+    <li><a href="index.html" class="nav-cta">Explorer →</a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <canvas id="archCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">ISO/IEC 12207 · ISO/IEC 42010</div>
+    <h1>Architecture <span>Visualizer</span></h1>
+    <p>Structural and behavioural design of the Universal Cognitive Architecture — layers, modules, components, interfaces, and system-wide quality attributes.</p>
+  </div>
+</div>
+<div class="arch-content">
+  <div class="section-title">Knowledge Layers <span style="color:#545a72">— Structural Decomposition</span></div>
+  <div class="layer-viz" id="layerViz"></div>
+  <div class="section-title">Architecture <span style="color:#545a72">Documents</span></div>
+  <div class="arch-cards" id="archCards"></div>
+</div>
+<script>
+(function(){
+  const LAYERS=[
+    {n:'Foundation',c:'Core',pct:100},{n:'Governance',c:'Core',pct:95},{n:'Specification',c:'Planned',pct:15},{n:'Architecture',c:'Core',pct:90},{n:'Research',c:'Core',pct:85},{n:'Knowledge',c:'Planned',pct:10},{n:'AI Interface',c:'Planned',pct:10},{n:'References',c:'Core',pct:75},{n:'ADR',c:'Core',pct:60},{n:'Profiles',c:'Planned',pct:5},{n:'Certification',c:'Future',pct:5},{n:'Tooling',c:'Planned',pct:5},{n:'Examples',c:'Planned',pct:5},{n:'Templates',c:'Core',pct:80},{n:'Tests',c:'Planned',pct:5},{n:'Assets',c:'Core',pct:50},{n:'Quality',c:'Planned',pct:20},{n:'Documentation',c:'Planned',pct:20},{n:'Lifecycle',c:'Planned',pct:20},{n:'Risk',c:'Planned',pct:20}
+  ];
+  const DOCS=[
+    {t:'Overview',p:'architecture/OVERVIEW.md',c:'blue',d:'High-level architectural description and scope of the UCAS system.'},
+    {t:'Layers',p:'architecture/LAYERS.md',c:'cyan',d:'Vertical decomposition into architectural layers and their responsibilities.'},
+    {t:'Modules',p:'architecture/MODULES.md',c:'green',d:'Module boundaries, interfaces, and internal structure.'},
+    {t:'Components',p:'architecture/COMPONENTS.md',c:'blue',d:'Component specifications, lifecycles, and interactions.'},
+    {t:'Dependencies',p:'architecture/DEPENDENCIES.md',c:'amber',d:'Inter-component dependency graph and coupling analysis.'},
+    {t:'Interfaces',p:'architecture/INTERFACES.md',c:'purple',d:'Contract definitions between layers and components.'},
+    {t:'Data Flow',p:'architecture/DATA_FLOW.md',c:'cyan',d:'Data movement, transformations, and storage across layers.'},
+    {t:'Control Flow',p:'architecture/CONTROL_FLOW.md',c:'green',d:'Orchestration, scheduling, and control mechanisms.'},
+    {t:'Security',p:'architecture/SECURITY.md',c:'amber',d:'Security architecture, threat models, and countermeasures.'},
+    {t:'Observability',p:'architecture/OBSERVABILITY.md',c:'purple',d:'Monitoring, logging, tracing, and telemetry.'},
+    {t:'Resilience',p:'architecture/RESILIENCE.md',c:'blue',d:'Fault tolerance, redundancy, and recovery strategies.'},
+    {t:'Scalability',p:'architecture/SCALABILITY.md',c:'green',d:'Scaling characteristics, limits, and strategies.'},
+    {t:'Deployment',p:'architecture/DEPLOYMENT.md',c:'amber',d:'Deployment models, environments, and CI/CD alignment.'},
+    {t:'Diagrams',p:'architecture/DIAGRAMS.md',c:'cyan',d:'Index of architecture diagrams and visual models.'}
+  ];
+  const $=(s,p)=>(p||document).querySelector(s);
+  function initArchCanvas(){
+    const c=$('#archCanvas');if(!c)return;
+    const ctx=c.getContext('2d');let w,h,t=0;
+    function resize(){w=c.width=c.parentElement.offsetWidth;h=c.height=c.parentElement.offsetHeight}
+    function draw(){
+      t+=0.002;ctx.clearRect(0,0,w,h);
+      for(let i=0;i<8;i++){
+        const a=t+i*0.8,px=w*(0.5+0.35*Math.sin(a)),py=h*(0.5+0.3*Math.cos(a*1.3));
+        const grd=ctx.createRadialGradient(px,py,0,px,py,60);
+        grd.addColorStop(0,`rgba(77,217,246,${0.03+0.02*Math.sin(t+i)})`);
+        grd.addColorStop(1,'rgba(77,217,246,0)');
+        ctx.fillStyle=grd;ctx.beginPath();ctx.arc(px,py,60,0,2*Math.PI);ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    resize();window.addEventListener('resize',resize);draw();
+  }
+  function buildLayerViz(){
+    const v=$('#layerViz');
+    v.innerHTML=LAYERS.map((l,i)=>
+      `<div class="layer-bar">
+        <span class="lb-num">${String(i+1).padStart(2,'0')}</span>
+        <div class="lb-fill lb-${l.c.toLowerCase()}" style="width:${l.pct}%"></div>
+        <span class="lb-name">${l.n}</span>
+        <span class="lb-status ${l.c}">${l.c}</span>
+      </div>`
+    ).join('');
+    anime({targets:'.lb-fill',width:[0,l=>l.target.style.width],delay:anime.stagger(40),easing:'easeOutExpo',duration:800,update:function(anim){
+      // Use a simpler approach - just animate opacity since width is already set
+    }});
+    // Re-apply width animation via anime
+    anime({targets:'.lb-fill',opacity:[0,1],translateX:[-10,0],delay:anime.stagger(40),easing:'easeOutExpo',duration:600});
+  }
+  function buildCards(){
+    const g=$('#archCards');
+    g.innerHTML=DOCS.map(d=>
+      `<div class="arch-card c-${d.c}">
+        <h4>${d.t}</h4>
+        <div class="ac-path">${d.p}</div>
+        <p>${d.d}</p>
+        <a href="docs.html?file=${d.p}">Read more →</a>
+      </div>`
+    ).join('');
+    anime({targets:'.arch-card',opacity:[0,1],translateY:[15,0],delay:anime.stagger(50),easing:'easeOutExpo',duration:500});
+  }
+  function init(){buildLayerViz();buildCards();initArchCanvas()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script src="nav-logo-anime.js"></script>
+</body>
+</html>
