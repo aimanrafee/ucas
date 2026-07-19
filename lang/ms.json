@@ -1,0 +1,651 @@
+{
+  "global": {
+    "site_title": "UCAS — Standard Seni Bina Komposisi Universal",
+    "logo_text": "UCAS",
+    "license": "Apache 2.0",
+    "version": "v0.1.0",
+    "phase": "Fasa Penyelidikan",
+    "motto": "Bina asas yang kekal melebihi pelaksanaan.",
+    "nav": {
+      "home": "Utama",
+      "explorer": "Peneroka",
+      "explorer_cta": "Peneroka →",
+      "docs": "Dokumen",
+      "governance": "Tadbir Urus",
+      "architecture": "Seni Bina",
+      "research": "Penyelidikan",
+      "adr": "ADR",
+      "spec": "Spesifikasi",
+      "quality": "Kualiti",
+      "risk": "Risiko",
+      "lifecycle": "Kitaran Hayat",
+      "profiles": "Profil",
+      "certification": "Pensijilan",
+      "search": "Carian",
+      "templates": "Templat",
+      "graph": "Graf"
+    },
+    "footer": {
+      "tagline": "UCAS — Standard Seni Bina Komposisi Universal",
+      "meta": "Apache 2.0 · Fasa Penyelidikan · v0.1.0"
+    },
+    "classification": {
+      "core": "Core",
+      "planned": "Planned",
+      "future": "Future"
+    }
+  },
+
+  "main": {
+    "title": "UCAS — Standard Seni Bina Komposisi Universal",
+    "nav": {
+      "logo_sub": "Standard Seni Bina",
+      "philosophy": "Falsafah",
+      "layers": "Lapisan",
+      "pages": "Halaman",
+      "principles": "Prinsip",
+      "explore": "Teroka ▾"
+    },
+    "hero": {
+      "badge": "Penyelidikan & Pembangunan · Pra-Asas",
+      "title_html": "Universal<br>\n        <span class=\"accent-cyan\">Seni Bina Komposisi</span><br>\n        <span class=\"accent-gold\">Standard</span>",
+      "line1": "Universal",
+      "line2": "Seni Bina Komposisi",
+      "line3": "Standard",
+      "desc": "Asas terbuka, bebas vendor, dan bebas pelaksanaan untuk mereka bentuk sistem, spesifikasi, seni bina, protokol, dan pelaksanaan saling kendali yang tahan lama.",
+      "cta_primary": "Teroka Repositori",
+      "cta_secondary": "Ketahui Lebih Lanjut",
+      "scroll": "Skrol",
+      "metrics": {
+        "files": "Fail",
+        "directories": "Direktori",
+        "layers": "Lapisan",
+        "core_layers": "Lapisan Teras"
+      }
+    },
+    "philosophy": {
+      "label": "Falsafah Teras",
+      "title_html": "Kepercayaan <span class=\"light\">Asas</span>",
+      "title": "Kepercayaan Asas",
+      "cards": [
+        { "title": "Asas Berubah Perlahan", "desc": "Prinsip teras harus kekal stabil merentas dekad, menentang tekanan teknologi sementara." },
+        { "title": "Pelaksanaan Berkembang Pesat", "desc": "Semasa asas kekal, pelaksanaan mesti menyesuaikan diri secara bebas terhadap perubahan persekitaran dan inovasi." },
+        { "title": "Seni Bina Mendahului Pelaksanaan", "desc": "Reka bentuk sebelum membina. Seni bina adalah satu disiplin, bukan renungan kemudian." },
+        { "title": "Spesifikasi Mengatasi Pelaksanaan", "desc": "Spesifikasi yang baik bertahan merentas pelbagai generasi teknologi pelaksanaan." },
+        { "title": "Prinsip Mengatasi Teknologi", "desc": "Kebenaran berkekalan tentang reka bentuk sistem melangkaui mana-mana alat, bahasa, atau platform tertentu." },
+        { "title": "Pengetahuan Harus Boleh Dikesan", "desc": "Setiap keputusan mesti boleh dikesan kepada rasional, bukti, dan konteks asasnya." },
+        { "title": "Keputusan Harus Dijustifikasikan", "desc": "Tuntutan tanpa sokongan adalah tidak digalakkan. Bukti dan penaakulan memacu setiap pilihan seni bina." },
+        { "title": "Kenetralan Vendor", "desc": "UCAS tidak boleh bergantung pada mana-mana vendor, platform, atau ekosistem tunggal untuk kerelevannya." }
+      ]
+    },
+    "objectives": {
+      "label": "Objektif Reka Bentuk",
+      "title_html": "<span class=\"light\">Apa</span> <span class=\"dim\">yang UCAS Sasarkan</span>",
+      "title": "Apa yang UCAS Sasarkan",
+      "items": [
+        "Bebas Vendor", "Bebas Teknologi", "Bebas Runtime", "Bebas Platform",
+        "Bebas Bahasa", "Awan Pilihan", "Mesra Luar Talian", "Boleh Dibaca Manusia",
+        "Boleh Dibaca Mesin", "Boleh Dibaca AI", "Boleh Dikembangkan", "Boleh Digubah", "Mampan Jangka Panjang"
+      ]
+    },
+    "layers_section": {
+      "label": "Seni Bina Repositori",
+      "title_html": "<span class=\"light\">20 Pengetahuan</span> <span class=\"dim\">Lapisan</span>",
+      "title": "20 Lapisan Pengetahuan",
+      "cta": "Teroka Semua Lapisan"
+    },
+    "pages_section": {
+      "label": "Navigasi",
+      "title_html": "<span class=\"light\">Semua UCAS</span> <span class=\"dim\">Halaman</span>",
+      "title": "Semua Halaman UCAS"
+    },
+    "development": {
+      "label": "Falsafah Pembangunan",
+      "title_html": "<span class=\"light\">Asas</span> <span class=\"dim\">Terdahulu</span>",
+      "title": "Asas Terdahulu",
+      "steps": ["Wawasan", "Penyelidikan", "Prinsip Asas", "Tadbir Urus", "Spesifikasi", "Profil", "Pelaksanaan Rujukan", "Alatan", "Ekosistem"]
+    },
+    "principles_section": {
+      "label": "Prinsip Projek",
+      "title_html": "<span class=\"light\">Setiap Cadangan</span> <span class=\"dim\">Perlu Berusaha Menjadi</span>",
+      "title": "Setiap Cadangan Perlu Berusaha Menjadi",
+      "items": ["Perlu", "Bebas", "Boleh Disahkan", "Boleh Digubah", "Mampan", "Boleh Berkembang", "Neutral Teknologi", "Dinyatakan dengan Jelas", "Boleh Disemak", "Boleh Dikesan"]
+    },
+    "motto": {
+      "text": "\"Bina asas yang kekal melebihi pelaksanaan.\"",
+      "attribution": "— UCAS"
+    },
+    "explore_dropdown": {
+      "explorer": { "title": "Peneroka Repositori", "desc": "Layari semua 20 lapisan, statistik, paparan pokok" },
+      "docs": { "title": "Papar Dokumen", "desc": "Baca dokumen dengan navigasi bar sisi" },
+      "search": { "title": "Carian", "desc": "Carian teks penuh merentas semua dokumen" },
+      "graph": { "title": "Graf Kebergantungan", "desc": "Graf seni bina 20 nod interaktif" },
+      "governance": { "title": "Papan Pemuka Tadbir Urus", "desc": "Piagam, dasar, peranan, kematangan" },
+      "architecture": { "title": "Visualiser Seni Bina", "desc": "Lapisan, komponen, antara muka, visualisasi" },
+      "spec": { "title": "Spesifikasi", "desc": "Dokumen spesifikasi formal dengan tab" },
+      "adr": { "title": "Log ADR", "desc": "15 keputusan dengan carian/penapis" },
+      "quality": { "title": "Pengurusan Kualiti", "desc": "ISO 9001 QMS dengan metrik" },
+      "risk": { "title": "Daftar Risiko", "desc": "Matriks risiko ISO 31000" },
+      "lifecycle": { "title": "Proses Kitaran Hayat", "desc": "Dokumen fasa ISO 12207" },
+      "research": { "title": "Pusat Penyelidikan", "desc": "Kesusasteraan, eksperimen, penanda aras" },
+      "profiles": { "title": "Profil & Persona", "desc": "Persona pengguna dan profil" },
+      "certification": { "title": "Pensijilan", "desc": "Tahap pematuhan dan pensijilan" },
+      "templates": { "title": "Perpustakaan Templat", "desc": "20 templat merentas 6 kategori" }
+    }
+  },
+
+  "index": {
+    "title": "UCAS — Standard Seni Bina Komposisi Universal",
+    "nav": {
+      "logo_sub": "Peneroka"
+    },
+    "sidebar": {
+      "logo_sub": "Peneroka Repositori",
+      "search_placeholder": "Cari fail, direktori...",
+      "search_hint": "/",
+      "search_clear": "Kosongkan",
+      "results": "keputusan",
+      "loading": "Memuatkan pokok repositori...",
+      "filter_all": "Semua",
+      "stats": {
+        "dirs": "Direktori",
+        "files": "Fail",
+        "layers": "Lapisan"
+      }
+    },
+    "header": {
+      "tabs": {
+        "layers": "Lapisan",
+        "tree": "Pokok",
+        "stats": "Statistik"
+      }
+    },
+    "hero": {
+      "badge": "Peneroka Repositori",
+      "title_html": "Komposisi Universal<br>Standard Seni Bina",
+      "line1": "Universal Komposisi",
+      "line2": "Standard Seni Bina",
+      "desc": "Asas terbuka, bebas vendor, dan bebas pelaksanaan untuk mereka bentuk sistem, spesifikasi, seni bina, protokol, dan pelaksanaan saling kendali yang tahan lama.",
+      "stats": {
+        "files": "Fail",
+        "directories": "Direktori",
+        "total_size": "Jumlah Saiz",
+        "core_layers": "Lapisan Teras"
+      }
+    },
+    "stats": {
+      "classification_title": "Taburan Klasifikasi",
+      "total": "Jumlah",
+      "layer_breakdown": "Pecahan Lapisan",
+      "table": {
+        "layer": "Lapisan",
+        "class": "Kelas",
+        "files": "Fail",
+        "dirs": "Direktori",
+        "size": "Saiz"
+      },
+      "timeline": {
+        "title": "Garis Masa Repositori",
+        "entry1": { "date": "2026-07-19", "title": "Repositori Dimulakan", "desc": "15 lapisan pengetahuan, 100+ direktori, 100+ fail" },
+        "entry2": { "date": "Seterusnya", "title": "Pematangan Asas", "desc": "Aksiom, prinsip, ontologi, dan tadbir urus ditakrifkan" },
+        "entry3": { "date": "Masa Depan", "title": "Spesifikasi & Profil", "desc": "Spesifikasi normatif dan profil pelaksanaan" }
+      }
+    },
+    "detail": {
+      "loading": "Memuatkan kandungan fail..."
+    }
+  },
+
+  "architecture": {
+    "title": "UCAS — Visualiser Seni Bina",
+    "nav": { "logo_sub": "Seni Bina" },
+    "hero": {
+      "badge": "ISO/IEC 12207 · ISO/IEC 42010",
+      "title": "Visualiser Seni Bina",
+      "title_html": "Seni Bina <span>Visualizer</span>",
+      "desc": "Reka bentuk struktur dan tingkah laku Seni Bina Kognitif Universal — lapisan, modul, komponen, antara muka, dan atribut kualiti seluruh sistem."
+    },
+    "sections": {
+      "layers": "Lapisan Pengetahuan — Pecahan Struktur",
+      "docs": "Dokumen Seni Bina"
+    },
+    "docs": [
+      { "name": "Gambaran Keseluruhan", "desc": "Penerangan seni bina peringkat tinggi dan skop sistem UCAS." },
+      { "name": "Lapisan", "desc": "Pecahan menegak kepada lapisan seni bina dan tanggungjawab mereka." },
+      { "name": "Modul", "desc": "Sempadan modul, antara muka, dan struktur dalaman." },
+      { "name": "Komponen", "desc": "Spesifikasi komponen, kitaran hayat, dan interaksi." },
+      { "name": "Kebergantungan", "desc": "Graf kebergantungan antara komponen dan analisis gandingan." },
+      { "name": "Antara Muka", "desc": "Definisi kontrak antara lapisan dan komponen." },
+      { "name": "Aliran Data", "desc": "Pergerakan data, transformasi, dan penyimpanan merentas lapisan." },
+      { "name": "Aliran Kawalan", "desc": "Orkestrasi, penjadualan, dan mekanisme kawalan." },
+      { "name": "Keselamatan", "desc": "Seni bina keselamatan, model ancaman, dan langkah penanggulangan." },
+      { "name": "Kebolehcerapan", "desc": "Pemantauan, pengelogan, penjejakan, dan telemetri." },
+      { "name": "Ketahanan", "desc": "Toleransi kerosakan, lebihan, dan strategi pemulihan." },
+      { "name": "Kebolehskalaan", "desc": "Ciri penskalaan, had, dan strategi." },
+      { "name": "Pelaksanaan", "desc": "Model pelaksanaan, persekitaran, dan penjajaran CI/CD." },
+      { "name": "Gambar Rajah", "desc": "Indeks gambar rajah seni bina dan model visual." }
+    ],
+    "read_more": "Baca lagi →"
+  },
+
+  "search": {
+    "title": "UCAS — Carian",
+    "nav": { "logo_sub": "Carian" },
+    "hero": {
+      "title": "Carian UCAS",
+      "title_html": "Carian <span>UCAS</span>",
+      "desc": "Carian teks penuh merentas semua dokumen, spesifikasi, dan rekod.",
+      "placeholder": "Cari dokumen, ADR, spesifikasi..."
+    },
+    "filter_all": "Semua",
+    "empty": {
+      "heading": "Taipkan pertanyaan untuk mencari merentas semua dokumen UCAS.",
+      "no_results": "Tiada dokumen sepadan dengan pertanyaan anda. Cuba istilah lain."
+    },
+    "result_count": "keputusan untuk"
+  },
+
+  "research": {
+    "title": "UCAS — Pusat Penyelidikan",
+    "nav": { "logo_sub": "Penyelidikan" },
+    "hero": {
+      "badge": "Berasaskan Bukti · Semakan Rakan Sebaya · Siasatan Terbuka",
+      "title": "Pusat Penyelidikan",
+      "title_html": "Penyelidikan <span>Hub</span>",
+      "desc": "Kesusasteraan, kertas kerja, eksperimen, perbandingan, penanda aras, dan hipotesis yang memaklumkan spesifikasi UCAS."
+    },
+    "sections": {
+      "directories": "Direktori Penyelidikan",
+      "areas": "Bidang Penyelidikan Aktif"
+    },
+    "awaiting": "Menunggu Kandungan",
+    "areas": [
+      "Seni Bina Asas", "Kejuruteraan Spesifikasi", "Metodologi Sistem",
+      "Kontrak Antara Muka", "Permodelan Kebergantungan", "Kemampanan Jangka Panjang",
+      "Tadbir Urus Evolusi", "Saling Kendali", "Kejuruteraan Berbantukan AI",
+      "Metodologi Pematuhan", "Primitif Kognitif", "Pengesahan Formal"
+    ]
+  },
+
+  "docs": {
+    "title": "UCAS — Papar Dokumen",
+    "nav": { "logo_sub": "Dokumentasi" },
+    "sidebar": {
+      "title": "Dokumen",
+      "subtitle": "Layari pokok dokumentasi UCAS"
+    },
+    "select_doc": "Pilih dokumen",
+    "unavailable": "Pratonton Tidak Tersedia",
+    "unavailable_desc": "Fail ini tidak boleh dipratonton. Buka terus dalam repositori.",
+    "loading": "Memuatkan...",
+    "meta": {
+      "layer": "Lapisan",
+      "file": "Fail"
+    }
+  },
+
+  "spec": {
+    "title": "UCAS — Spesifikasi",
+    "nav": { "logo_sub": "Spesifikasi" },
+    "hero": {
+      "badge": "Spesifikasi · Selaras ISO/IEC 26514",
+      "title": "Dokumen Spesifikasi",
+      "title_html": "Spesifikasi <span>Dokumen</span>",
+      "desc": "Dokumen spesifikasi formal yang mentakrifkan seni bina UCAS, antara muka, komponen, dan keperluan pematuhan."
+    },
+    "tabs": ["Semua", "Spesifikasi Teras", "Antara Muka", "Proses", "Rujukan"],
+    "status": {
+      "draft": "draf"
+    },
+    "items": [
+      { "name": "Spesifikasi Seni Bina", "desc": "Spesifikasi formal seni bina UCAS, komponen, dan hubungan mereka." },
+      { "name": "Spesifikasi Tadbir Urus", "desc": "Spesifikasi model tadbir urus termasuk peranan, proses keputusan, dan autoriti." },
+      { "name": "Spesifikasi Antara Muka", "desc": "Definisi antara muka kontraktual antara subsistem UCAS dan sistem luaran." },
+      { "name": "Spesifikasi Model Data", "desc": "Model data teras, definisi entiti, hubungan, dan kekangan." },
+      { "name": "Spesifikasi Proses", "desc": "Proses standard untuk pengurusan kitaran hayat, jaminan kualiti, dan tadbir urus." },
+      { "name": "Spesifikasi Pematuhan", "desc": "Kriteria pematuhan, penegasan ujian, dan keperluan pensijilan." },
+      { "name": "Spesifikasi Kualiti", "desc": "Metrik kualiti, sasaran, dan spesifikasi pengukuran mengikut ISO 9001." },
+      { "name": "Spesifikasi Risiko", "desc": "Metodologi penilaian risiko dan spesifikasi rawatan selaras dengan ISO 31000." },
+      { "name": "Spesifikasi Kitaran Hayat", "desc": "Definisi proses kitaran hayat selaras dengan ISO/IEC 12207." },
+      { "name": "Spesifikasi Keselamatan", "desc": "Spesifikasi seni bina keselamatan termasuk model ancaman dan kawalan." }
+    ]
+  },
+
+  "adr": {
+    "title": "UCAS — Log ADR",
+    "nav": { "logo_sub": "ADR" },
+    "hero": {
+      "badge": "Rekod Keputusan Seni Bina",
+      "title": "Log ADR",
+      "title_html": "ADR <span>Log</span>",
+      "desc": "Setiap keputusan seni bina dan tadbir urus yang signifikan, direkodkan dengan konteks, alternatif, akibat, dan rasional."
+    },
+    "section": "Rekod Keputusan",
+    "search_placeholder": "Cari keputusan...",
+    "status_filter": "Semua Status",
+    "statuses": ["Diterima", "Dicadangkan", "Draf", "Diganti", "Ditolak"],
+    "showing": "Menunjukkan",
+    "of": "daripada",
+    "decisions": "keputusan",
+    "view_record": "Lihat rekod",
+    "records": [
+      { "id": "ADR-0001", "title": "Guna Struktur Repositori 20 Lapisan", "status": "accepted", "desc": "Mengguna pakai pecahan menegak 20 lapisan untuk menyusun semua artefak, selaras dengan proses kitaran hayat ISO/IEC 12207 dan pengurusan kualiti ISO 9001." },
+      { "id": "ADR-0002", "title": "Rangka Kerja Dokumentasi Selaras ISO", "status": "accepted", "desc": "Mengguna pakai ISO/IEC 26514 sebagai standard panduan untuk struktur dokumentasi, penamaan, dan keperluan kandungan." },
+      { "id": "ADR-0003", "title": "Markdown sebagai Format Utama", "status": "accepted", "desc": "Guna Markdown untuk semua artefak teks bagi memaksimumkan mudah alih, perbezaan kawalan versi, dan keserasian rantai alat." },
+      { "id": "ADR-0004", "title": "Rekod Keputusan Seni Bina", "status": "accepted", "desc": "Rekod semua keputusan signifikan sebagai ADR dengan konteks, pilihan, akibat, dan rasional, disimpan di bawah adr/." },
+      { "id": "ADR-0005", "title": "Strategi Versi Semantik", "status": "proposed", "desc": "Guna versi semantik pada spesifikasi dan semua artefak teras, dengan proses pelepasan formal." },
+      { "id": "ADR-0006", "title": "Integrasi Pengurusan Kualiti", "status": "accepted", "desc": "Terapkan prinsip pengurusan kualiti ISO 9001 merentas semua proses, dengan rekod kualiti dalam quality/." },
+      { "id": "ADR-0007", "title": "Rangka Kerja Pengurusan Risiko", "status": "proposed", "desc": "Mengguna pakai rangka kerja pengurusan risiko ISO 31000 dengan daftar risiko, penilaian, dan pelan rawatan dalam risk/." },
+      { "id": "ADR-0008", "title": "Pemilihan Bahasa Pengaturcaraan", "status": "draft", "desc": "Takrifkan kriteria dan proses untuk memilih bahasa pelaksanaan bagi alat rujukan." },
+      { "id": "ADR-0009", "title": "Struktur Pokok Repositori", "status": "accepted", "desc": "Takrifkan struktur pokok kanonik untuk repositori UCAS, mengimbangi kebolehlayaran dan kelengkapan." },
+      { "id": "ADR-0010", "title": "Model Kematangan Dokumen", "status": "accepted", "desc": "Perkenalkan model kematangan 4 peringkat: Draf → Semakan → Disahkan → Diarkibkan, dijejak dalam governance/." },
+      { "id": "ADR-0011", "title": "Definisi Model Tadbir Urus", "status": "accepted", "desc": "Mengguna pakai model tadbir urus meritokratik ringan dengan piagam, peranan, keahlian, dan proses keputusan." },
+      { "id": "ADR-0012", "title": "Strategi Pengasingan Spesifikasi", "status": "proposed", "desc": "Asingkan artefak spesifikasi daripada dokumentasi sokongan untuk meningkatkan kejelasan dan kesediaan pensijilan." },
+      { "id": "ADR-0013", "title": "Dasar Pelucuthakan", "status": "accepted", "desc": "Takrifkan proses pelucuthakan formal dengan notis pelucuthakan, cadangan penggantian, dan garis masa penamatan." },
+      { "id": "ADR-0014", "title": "Kebebasan Rantai Alat", "status": "accepted", "desc": "Semua artefak mestilah bebas rantai alat; tiada kebergantungan masa bina melebihi rendering Markdown standard." },
+      { "id": "ADR-0015", "title": "Konvensyen Rujuk Silang", "status": "accepted", "desc": "Mengguna pakai konvensyen rujuk silang bersatu menggunakan laluan relatif dan pautan sauh untuk pautan dalam repositori." }
+    ]
+  },
+
+  "risk": {
+    "title": "UCAS — Daftar Risiko",
+    "nav": { "logo_sub": "Risiko" },
+    "hero": {
+      "badge": "ISO 31000 · Pemikiran Berasaskan Risiko",
+      "title": "Daftar Risiko",
+      "title_html": "Risiko <span>Register</span>",
+      "desc": "Risiko dikenal pasti, penilaian, pelan rawatan, dan status pemantauan selaras dengan rangka kerja pengurusan risiko ISO 31000."
+    },
+    "section": "Daftar Risiko",
+    "impact_filter": "Semua Impak",
+    "status_filter": "Semua Status",
+    "impact_options": ["Kritikal", "Tinggi", "Sederhana", "Rendah"],
+    "status_options": ["Terbuka", "Dikurangkan", "Dipantau", "Diterima"],
+    "table_headers": ["ID", "Risiko", "Impak", "Kebarangkalian", "Skor", "Rawatan", "Status"],
+    "items": [
+      { "id": "RISK-001", "risk": "Perluasan skop daripada sumbangan tidak terkawal", "impact": "Tinggi", "prob": "Sederhana", "score": 12, "treatment": "Wujudkan proses kawalan perubahan dan prosedur RFC formal", "status": "mitigated" },
+      { "id": "RISK-002", "risk": "Pemencilan spesifikasi dari masa ke masa", "impact": "Kritikal", "prob": "Rendah", "score": 10, "treatment": "Guna pakai sistem ADR dan pengurusan pelepasan dengan semakan formal", "status": "monitoring" },
+      { "id": "RISK-003", "risk": "Kehilangan pengetahuan institusi", "impact": "Tinggi", "prob": "Sederhana", "score": 12, "treatment": "Dokumentasi menyeluruh dan lapisan pengetahuan dengan templat", "status": "mitigated" },
+      { "id": "RISK-004", "risk": "Penglibatan penyumbang rendah dan pengecutan", "impact": "Sederhana", "prob": "Tinggi", "score": 10, "treatment": "Program keahlian, panduan sumbangan, dan rangka kerja pengiktirafan", "status": "open" },
+      { "id": "RISK-005", "risk": "Ketidakseragaman kualiti merentas dokumen", "impact": "Tinggi", "prob": "Tinggi", "score": 18, "treatment": "Sistem pengurusan kualiti dengan templat, semakan, dan model kematangan", "status": "mitigated" },
+      { "id": "RISK-006", "risk": "Ketidakpatuhan kepada standard ISO", "impact": "Kritikal", "prob": "Rendah", "score": 10, "treatment": "Penjajaran ISO diterapkan dalam rangka kerja tadbir urus dan kualiti", "status": "monitoring" },
+      { "id": "RISK-007", "risk": "Struktur repositori menjadi tidak terurus", "impact": "Sederhana", "prob": "Sederhana", "score": 8, "treatment": "Konvensyen struktur dan alat pengesahan automatik", "status": "open" },
+      { "id": "RISK-008", "risk": "Kekaburan pelesenan dan undang-undang", "impact": "Tinggi", "prob": "Rendah", "score": 8, "treatment": "Dasar lesen dan semakan undang-undang sebagai sebahagian tadbir urus", "status": "accepted" },
+      { "id": "RISK-009", "risk": "Keusangan teknologi rantai alat", "impact": "Rendah", "prob": "Sederhana", "score": 4, "treatment": "Jaminan kebebasan rantai alat - keperluan hanya Markdown", "status": "mitigated" },
+      { "id": "RISK-010", "risk": "Liputan ujian spesifikasi tidak mencukupi", "impact": "Sederhana", "prob": "Tinggi", "score": 10, "treatment": "Pembangunan lapisan ujian dan spesifikasi pematuhan", "status": "open" },
+      { "id": "RISK-011", "risk": "Pertikaian tadbir urus komuniti", "impact": "Tinggi", "prob": "Rendah", "score": 8, "treatment": "Piagam formal, peranan, dan proses keputusan dengan penyelesaian konflik", "status": "accepted" },
+      { "id": "RISK-012", "risk": "Kegagalan mencapai kesediaan pensijilan", "impact": "Kritikal", "prob": "Sederhana", "score": 16, "treatment": "Lapisan pensijilan khusus dengan pematuhan dan profil", "status": "open" }
+    ]
+  },
+
+  "profiles": {
+    "title": "UCAS — Profil",
+    "nav": { "logo_sub": "Profil" },
+    "hero": {
+      "badge": "Profil Aplikasi · Persona Pengguna",
+      "title": "Profil & Persona",
+      "title_html": "Profil <span>&amp; Persona</span>",
+      "desc": "Profil aplikasi, persona pengguna, dan konfigurasi khusus domain yang menyesuaikan UCAS untuk pelbagai kes penggunaan."
+    },
+    "stats": {
+      "profiles": "Profil",
+      "personas": "Persona",
+      "domains": "Domain"
+    },
+    "section": "Profil & Persona",
+    "items": [
+      { "initials": "SP", "title": "Pengarang Spesifikasi", "desc": "Mencipta dan menyelenggara dokumen spesifikasi", "tags": ["Spesifikasi", "Tadbir Urus", "ADR"] },
+      { "initials": "AR", "title": "Penilai Seni Bina", "desc": "Menyemak keputusan dan cadangan seni bina", "tags": ["Seni Bina", "Semakan", "Kualiti"] },
+      { "initials": "QA", "title": "Juruaudit Kualiti", "desc": "Memastikan pematuhan dengan standard kualiti ISO 9001", "tags": ["Kualiti", "Audit", "ISO 9001"] },
+      { "initials": "RA", "title": "Penganalisis Risiko", "desc": "Menilai dan mengurangkan risiko projek", "tags": ["Risiko", "Penilaian", "ISO 31000"] },
+      { "initials": "LM", "title": "Pengurus Kitaran Hayat", "desc": "Mentadbir proses merentas fasa kitaran hayat", "tags": ["Kitaran Hayat", "ISO 12207", "Proses"] },
+      { "initials": "CC", "title": "Calon Pensijilan", "desc": "Bersedia untuk pensijilan pematuhan", "tags": ["Pensijilan", "Pematuhan", "Audit"] },
+      { "initials": "CT", "title": "Penyumbang", "desc": "Menghantar cadangan dan penambahbaikan", "tags": ["Menyumbang", "RFC", "Semakan"] },
+      { "initials": "GL", "title": "Ketua Tadbir Urus", "desc": "Memandu arah projek dan piagam", "tags": ["Tadbir Urus", "Piagam", "Keputusan"] },
+      { "initials": "TD", "title": "Pembangun Alatan", "desc": "Membangunkan alatan sekitar artefak UCAS", "tags": ["Alatan", "Automasi", "Pengesahan"] },
+      { "initials": "RS", "title": "Penyelidik", "desc": "Menjalankan dan mendokumentasikan penyelidikan", "tags": ["Penyelidikan", "Kesusasteraan", "Eksperimen"] }
+    ]
+  },
+
+  "certification": {
+    "title": "UCAS — Pensijilan",
+    "nav": { "logo_sub": "Pensijilan" },
+    "hero": {
+      "badge": "Pematuhan · Pensijilan · Penjajaran ISO",
+      "title": "Rangka Kerja Pensijilan",
+      "title_html": "Pensijilan <span>Framework</span>",
+      "desc": "Kriteria pematuhan, tahap pensijilan, senarai semak penilaian, dan penjejakan kesediaan untuk pensijilan artefak UCAS."
+    },
+    "section": "Senarai Semak Pensijilan",
+    "items": [
+      { "name": "Spesifikasi Pematuhan", "level": "Tahap 1", "desc": "Spesifikasi pematuhan formal yang mentakrifkan kriteria dan keperluan pensijilan." },
+      { "name": "Proses Penilaian", "level": "Tahap 1", "desc": "Prosedur penilaian piawai untuk menilai pematuhan terhadap spesifikasi." },
+      { "name": "Tahap Pensijilan", "level": "Tahap 2", "desc": "Tingkat pensijilan ditakrifkan, keperluan untuk setiap tahap, dan laluan peningkatan." },
+      { "name": "Matriks Pematuhan", "level": "Tahap 2", "desc": "Matriks rujuk silang memetakan keperluan kepada kriteria pensijilan." },
+      { "name": "Proses Pembaharuan", "level": "Tahap 2", "desc": "Kitaran pembaharuan pensijilan, pematuhan berterusan, dan pensijilan semula." },
+      { "name": "Rekod Audit", "level": "Tahap 3", "desc": "Sejarah audit, penemuan, dan penjejakan status pensijilan." }
+    ],
+    "checklist": [
+      "Piagam tadbir urus ditubuhkan",
+      "Gambaran keseluruhan seni bina didokumentasikan",
+      "Dasar kualiti ditakrifkan",
+      "Daftar risiko dimulakan",
+      "Model kitaran hayat ditakrifkan",
+      "Log ADR dengan >=10 rekod",
+      "Dokumen spesifikasi dalam spec/",
+      "Profil dan persona ditakrifkan",
+      "Rangka kerja pensijilan didokumentasikan",
+      "Suite ujian pematuhan"
+    ]
+  },
+
+  "lifecycle": {
+    "title": "UCAS — Kitaran Hayat",
+    "nav": { "logo_sub": "Kitaran Hayat" },
+    "hero": {
+      "badge": "ISO/IEC 12207 · ISO/IEC 15288",
+      "title": "Proses Kitaran Hayat",
+      "title_html": "Kitaran Hayat <span>Proses</span>",
+      "desc": "Proses kitaran hayat kejuruteraan sistem dan perisian yang mentadbir konsepsi, pembangunan, operasi, dan evolusi UCAS."
+    },
+    "sections": {
+      "phases": "Fasa Kitaran Hayat",
+      "docs": "Dokumen Kitaran Hayat"
+    },
+    "phases": ["Konsep", "Pembangunan", "Pengeluaran", "Penggunaan", "Sokongan", "Persaraan"],
+    "docs": [
+      { "name": "Model Kitaran Hayat", "desc": "Definisi model kitaran hayat keseluruhan dan rangka kerja proses selaras dengan ISO/IEC 12207." },
+      { "name": "Proses Persetujuan", "desc": "Proses perolehan dan bekalan termasuk persetujuan dan kontrak pihak berkepentingan." },
+      { "name": "Proses Organisasi", "desc": "Proses infrastruktur, portfolio, sumber manusia, dan pengurusan kualiti." },
+      { "name": "Proses Teknikal", "desc": "Proses keperluan pihak berkepentingan, reka bentuk, pelaksanaan, dan pengesahan." },
+      { "name": "Pengurusan Teknikal", "desc": "Proses perancangan, penilaian, kawalan, keputusan, dan pengurusan konfigurasi." },
+      { "name": "Proses Khas", "desc": "Penyesuaian, penggunaan semula, dan adaptasi proses khusus domain." }
+    ]
+  },
+
+  "graph": {
+    "title": "UCAS — Graf Kebergantungan",
+    "nav": { "logo_sub": "Graf" },
+    "legend": {
+      "core": "Core",
+      "planned": "Planned",
+      "future": "Future",
+      "dependency": "Kebergantungan"
+    },
+    "tooltip": {
+      "edges": "tepi"
+    }
+  },
+
+  "governance": {
+    "title": "UCAS — Papan Pemuka Tadbir Urus",
+    "nav": { "logo_sub": "Tadbir Urus" },
+    "hero": {
+      "badge": "ISO 9001 · ISO/IEC 12207 · ISO 31000 Selaras",
+      "title": "Papan Pemuka Tadbir Urus",
+      "title_html": "Tadbir Urus <span>Dashboard</span>",
+      "desc": "Piagam, dasar, peranan, proses keputusan, pengurusan kualiti, pengawasan risiko, dan tadbir urus kitaran hayat untuk projek UCAS."
+    },
+    "stats": {
+      "policies": "Dasar",
+      "documents": "Dokumen",
+      "ratified": "Disahkan",
+      "in_draft": "Dalam Draf"
+    },
+    "view_doc": "Lihat dokumen →",
+    "cards": [
+      { "name": "Piagam", "status": "Draf", "desc": "Misi projek, skop, pihak berkuasa mentadbir, dan sempadan operasi." },
+      { "name": "Peranan", "status": "Draf", "desc": "Peranan ditakrifkan, tanggungjawab, dan proses pelantikan." },
+      { "name": "Keahlian", "status": "Draf", "desc": "Kelas keahlian, kriteria, hak, dan kewajipan." },
+      { "name": "Model Kematangan", "status": "Draf", "desc": "Tahap kematangan dokumen dan pelaksanaan serta perkembangan." },
+      { "name": "Proses Keputusan", "status": "Draf", "desc": "Pengundian, kuorum, eskalasi, dan pembinaan konsensus." },
+      { "name": "Proses Semakan", "status": "Draf", "desc": "Prosedur semakan untuk spesifikasi, cadangan, dan artefak." },
+      { "name": "Panduan Menyumbang", "status": "Draf", "desc": "Panduan praktikal untuk menyumbang kepada UCAS." }
+    ],
+    "section": "Dasar & Proses",
+    "policies": [
+      "Dasar Perubahan", "Dasar Versi", "Dasar Pelepasan", "Proses RFC",
+      "Dasar Pelucuthakan", "Dasar Keserasian", "Dasar Keselamatan",
+      "Dasar Etika", "Dasar Lesen", "Kod Tingkah Laku"
+    ]
+  },
+
+  "templates": {
+    "title": "UCAS — Templat",
+    "nav": { "logo_sub": "Templat" },
+    "hero": {
+      "badge": "ISO/IEC 26514 · Artefak Piawai",
+      "title": "Perpustakaan Templat",
+      "title_html": "Templat <span>Pustaka</span>",
+      "desc": "Templat dokumen untuk setiap jenis artefak dalam repositori UCAS, memastikan konsistensi dan pematuhan ISO/IEC 26514."
+    },
+    "categories": {
+      "governance": {
+        "label": "Tadbir Urus",
+        "items": [
+          { "name": "Templat Piagam", "tags": ["Tadbir Urus", "Piagam"] },
+          { "name": "Templat Dasar", "tags": ["Tadbir Urus", "Dasar"] },
+          { "name": "Templat Keputusan", "tags": ["Tadbir Urus", "Keputusan"] },
+          { "name": "Minit Mesyuarat", "tags": ["Tadbir Urus", "Mesyuarat"] }
+        ]
+      },
+      "specification": {
+        "label": "Spesifikasi",
+        "items": [
+          { "name": "Templat Spesifikasi", "tags": ["Spesifikasi", "Formal"] },
+          { "name": "Templat Antara Muka", "tags": ["Spesifikasi", "Antara Muka"] },
+          { "name": "Templat Model Data", "tags": ["Spesifikasi", "Data"] }
+        ]
+      },
+      "quality": {
+        "label": "Kualiti",
+        "items": [
+          { "name": "Rekod Kualiti", "tags": ["Kualiti", "Rekod"] },
+          { "name": "Laporan Audit", "tags": ["Kualiti", "Audit"] },
+          { "name": "Ketidakakuran", "tags": ["Kualiti", "NC"] }
+        ]
+      },
+      "risk": {
+        "label": "Risiko",
+        "items": [
+          { "name": "Entri Daftar Risiko", "tags": ["Risiko", "Daftar"] },
+          { "name": "Penilaian Risiko", "tags": ["Risiko", "Penilaian"] },
+          { "name": "Pelan Rawatan", "tags": ["Risiko", "Rawatan"] }
+        ]
+      },
+      "architecture": {
+        "label": "Seni Bina",
+        "items": [
+          { "name": "Keputusan Seni Bina", "tags": ["Seni Bina", "ADR"] },
+          { "name": "Spesifikasi Komponen", "tags": ["Seni Bina", "Komponen"] },
+          { "name": "Kontrak Antara Muka", "tags": ["Seni Bina", "Antara Muka"] }
+        ]
+      },
+      "general": {
+        "label": "Umum",
+        "items": [
+          { "name": "Kepala Dokumen", "tags": ["Umum", "Kepala"] },
+          { "name": "Templat README", "tags": ["Umum", "README"] },
+          { "name": "Templat Indeks", "tags": ["Umum", "Indeks"] }
+        ]
+      }
+    }
+  },
+
+  "quality": {
+    "title": "UCAS — Pengurusan Kualiti",
+    "nav": { "logo_sub": "Kualiti" },
+    "hero": {
+      "badge": "ISO 9001 · ISO/IEC 25010 · ISO/IEC 26514",
+      "title": "Pengurusan Kualiti",
+      "title_html": "Kualiti <span>Pengurusan</span>",
+      "desc": "Objektif kualiti, metrik, proses, rekod audit, dan penambahbaikan berterusan selaras dengan ISO 9001."
+    },
+    "sections": {
+      "metrics": "Metrik Kualiti Utama",
+      "docs": "Dokumen Kualiti"
+    },
+    "metrics": [
+      { "name": "Pematuhan Dokumen", "value": "65%" },
+      { "name": "Liputan Spesifikasi", "value": "30%" },
+      { "name": "Liputan ADR", "value": "45%" },
+      { "name": "Skor Kematangan", "value": "2" }
+    ],
+    "docs": [
+      { "name": "Manual Kualiti", "desc": "Manual sistem pengurusan kualiti selaras dengan keperluan ISO 9001:2015." },
+      { "name": "Dasar Kualiti", "desc": "Pernyataan dasar kualiti formal dan objektif kualiti untuk projek UCAS." },
+      { "name": "Pelan Jaminan Kualiti", "desc": "Pelan jaminan kualiti merangkumi audit, semakan, dan pengesahan pematuhan proses." },
+      { "name": "Prosedur Kawalan Kualiti", "desc": "Prosedur kawalan kualiti untuk semakan dokumen, kelulusan, dan pengesahan artefak." },
+      { "name": "Metrik", "desc": "Definisi metrik kualiti, sasaran, ambang, dan kaedah pengukuran." },
+      { "name": "Audit", "desc": "Rekod audit dalaman dan luaran, penemuan, dan tindakan pembetulan." },
+      { "name": "Penambahbaikan", "desc": "Rekod penambahbaikan berterusan merangkumi tindakan pembetulan dan pencegahan." },
+      { "name": "Latihan", "desc": "Bahan latihan kualiti, rekod kecekapan, dan program kesedaran." }
+    ]
+  },
+
+  "layer_names": {
+    "foundation": "Asas",
+    "governance": "Tadbir Urus",
+    "specification": "Spesifikasi",
+    "architecture": "Seni Bina",
+    "research": "Penyelidikan",
+    "knowledge": "Pengetahuan",
+    "ai_interface": "Antara Muka AI",
+    "references": "Rujukan",
+    "adr": "ADR",
+    "profiles": "Profil",
+    "certification": "Pensijilan",
+    "tooling": "Alatan",
+    "examples": "Contoh",
+    "templates": "Templat",
+    "tests": "Ujian",
+    "assets": "Aset",
+    "quality": "Kualiti",
+    "documentation": "Dokumentasi",
+    "lifecycle": "Kitaran Hayat",
+    "risk": "Risiko"
+  },
+
+  "layer_descriptions": {
+    "foundation": "Identiti projek, aksiom, prinsip, ontologi, dan teras tidak berubah.",
+    "governance": "Piagam, dasar, peranan, proses keputusan, dan peraturan komuniti.",
+    "specification": "Dokumen spesifikasi normatif — CORE, MODEL, SEMANTICS, SYNTAX.",
+    "architecture": "Reka bentuk struktur — lapisan, modul, komponen, antara muka, aliran.",
+    "research": "Kesusasteraan, kertas kerja, eksperimen, hipotesis, dan hala tuju masa depan.",
+    "knowledge": "Corak, anti-corak, amalan terbaik, metodologi, heuristik.",
+    "ai_interface": "Ontologi, taksonomi, graf, dan indeks carian boleh dibaca mesin.",
+    "references": "Standard luaran — ISO, IEEE, IETF, W3C, POSIX, Unicode, dan banyak lagi.",
+    "adr": "Rekod Keputusan Seni Bina dengan konteks dan rasional.",
+    "profiles": "Profil pelaksanaan untuk web, terbenam, mudah alih, awan, pinggir, AI.",
+    "certification": "Tahap pensijilan, kriteria, senarai semak, laporan, dan lencana.",
+    "tooling": "Pengesah, pelinter, pemformat, penjana, penukar, penganalisis.",
+    "examples": "Contoh penggunaan dari skala minimum hingga perusahaan.",
+    "templates": "Templat boleh guna semula untuk semua jenis dokumen.",
+    "tests": "Ujian pematuhan, pengesahan, keserasian, dan saling kendali.",
+    "assets": "Gambar rajah, imej, dan media untuk dokumentasi UCAS.",
+    "quality": "ISO 9001 QMS — dasar, audit, CAPA, penambahbaikan berterusan.",
+    "documentation": "ISO/IEC 26514 — perancangan dokumentasi, reka bentuk, semakan, pengeluaran.",
+    "lifecycle": "ISO/IEC 12207 — proses persetujuan, organisasi, dan teknikal.",
+    "risk": "ISO 31000 — rangka kerja risiko, penilaian, rawatan, pemantauan."
+  }
+}

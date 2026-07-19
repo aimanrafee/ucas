@@ -89,14 +89,8 @@ body {
 .logo { display: flex; align-items: center; gap: 10px; }
 
 .logo-icon {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--accent-cyan);
-  font-family: var(--font-mono);
-  line-height: 1;
-  background: var(--bg-tertiary);
   width: 32px; height: 32px;
-  display: flex; align-items: center; justify-content: center;
+  object-fit: contain;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-light);
 }

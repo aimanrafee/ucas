@@ -4,38 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UCAS — Risk Register</title>
+<meta name="i18n-title" content="risk.title">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-<style>
+<style>:root{--bg:#06080c;--bg2:#0c0d12;--card:rgba(17,19,24,0.8);--text:#e8eaed;--text2:#949aae;--text3:#545a72;--border:rgba(30,34,53,0.5);--scrollbar:#1e2235;--accent:#4dd9f6;--accent2:#5b8def;--accent-dim:rgba(77,217,246,0.2);--accent-glow:rgba(77,217,246,0.25);--nav-bg:rgba(6,8,12,0.75);--hover:rgba(30,34,53,0.4)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{font-size:15px;-webkit-font-smoothing:antialiased}
-body{font-family:'Inter',sans-serif;background:#06080c;color:#e8eaed;overflow-x:hidden}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
 ::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:#06080c}
-::-webkit-scrollbar-thumb{background:#1e2235;border-radius:10px}
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(6,8,12,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5)}
-.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#e8eaed}
-.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:#4dd9f6;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid rgba(77,217,246,0.2)}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:10px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text)}
+.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:var(--accent);width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--accent-dim)}
 .nav-logo-text{font-weight:700;font-size:0.85rem}
 .nav-links{display:flex;align-items:center;gap:16px;list-style:none}
-.nav-links a{text-decoration:none;color:#949aae;font-size:0.72rem;font-weight:500;transition:color 0.3s}
-.nav-links a:hover{color:#4dd9f6}
-.nav-links a.active{color:#4dd9f6}
+.nav-links a{text-decoration:none;color:var(--text2);font-size:0.72rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a.active{color:var(--accent)}
 .hero{padding:80px 32px 40px;text-align:center;max-width:800px;margin:0 auto}
 .hero-badge{display:inline-block;padding:4px 14px;border-radius:16px;font-size:0.6rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#ef4444;margin-bottom:12px}
 .hero h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:8px}
 .hero h1 span{background:linear-gradient(135deg,#ef4444,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero p{font-size:0.85rem;color:#949aae;max-width:600px;margin:0 auto 20px;line-height:1.7}
+.hero p{font-size:0.85rem;color:var(--text2);max-width:600px;margin:0 auto 20px;line-height:1.7}
 .content{max-width:1200px;margin:0 auto;padding:0 32px 60px}
 .toolbar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.toolbar select{padding:10px 14px;border-radius:8px;border:1px solid rgba(30,34,53,0.5);background:rgba(17,19,24,0.8);color:#e8eaed;font-size:0.72rem;font-family:'Inter',sans-serif;outline:none;cursor:pointer;transition:border-color 0.3s}
+.toolbar select{padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.72rem;font-family:'Inter',sans-serif;outline:none;cursor:pointer;transition:border-color 0.3s}
 .toolbar select:focus{border-color:#ef4444}
 .risk-table{width:100%;border-collapse:separate;border-spacing:0 4px}
-.risk-table th{text-align:left;padding:10px 14px;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.08em;color:#545a72;font-weight:600}
-.risk-table td{padding:12px 14px;font-size:0.72rem;border:none;background:rgba(17,19,24,0.5)}
+.risk-table th{text-align:left;padding:10px 14px;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);font-weight:600}
+.risk-table td{padding:12px 14px;font-size:0.72rem;border:none;background:var(--card)}
 .risk-row{cursor:default;transition:all 0.3s}
-.risk-row:hover td{background:rgba(26,29,40,0.8)}
+.risk-row:hover td{background:var(--hover)}
 .risk-row td:first-child{border-radius:8px 0 0 8px}
 .risk-row td:last-child{border-radius:0 8px 8px 0}
 .risk-id{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#ef4444;font-weight:600}
@@ -52,8 +53,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;al
 .risk-status.mitigated{background:rgba(52,211,153,0.1);color:#34d399;border:1px solid rgba(52,211,153,0.2)}
 .risk-status.open{background:rgba(239,68,68,0.1);color:#ef4444;border:1px solid rgba(239,68,68,0.2)}
 .risk-status.monitoring{background:rgba(251,191,36,0.1);color:#fbbf24;border:1px solid rgba(251,191,36,0.2)}
-.risk-status.accepted{background:rgba(84,90,114,0.1);color:#545a72;border:1px solid rgba(84,90,114,0.2)}
-.section-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:#949aae}
+.risk-status.accepted{background:rgba(84,90,114,0.1);color:var(--text3);border:1px solid rgba(84,90,114,0.2)}
+.section-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--text2)}
 @media(max-width:768px){
   .risk-table{font-size:0.65rem}
   .risk-table td,.risk-table th{padding:8px 6px}
@@ -63,26 +64,26 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;al
 </head>
 <body>
 <nav>
-  <a class="nav-logo" href="main.html"><span class="nav-logo-icon">⟨/⟩</span><div><span class="nav-logo-text">UCAS</span><span class="nav-logo-sub">Risk</span></div></a>
+  <a class="nav-logo" href="main.html"><span class="nav-logo-icon"><img src="assets/images/ucas-logo.png" alt="UCAS" style="width:100%;height:100%;object-fit:contain"></span><div><span class="nav-logo-text">UCAS</span><span class="nav-logo-sub" data-i18n="risk.nav.logo_sub">Risk</span></div></a>
   <ul class="nav-links">
-    <li><a href="main.html">Home</a></li><li><a href="quality.html">Quality</a></li>
-    <li><a href="risk.html" class="active">Risk</a></li>
-    <li><a href="index.html">Explorer →</a></li>
+    <li><a href="main.html" data-i18n="global.nav.home">Home</a></li><li><a href="quality.html" data-i18n="global.nav.quality">Quality</a></li>
+    <li><a href="risk.html" class="active" data-i18n="global.nav.risk">Risk</a></li>
+    <li><a href="index.html" data-i18n="global.nav.explorer_cta">Explorer →</a></li>
   </ul>
 </nav>
 <div class="hero">
-  <div class="hero-badge">ISO 31000 · Risk-Based Thinking</div>
-  <h1>Risk <span>Register</span></h1>
-  <p>Identified risks, assessments, treatment plans, and monitoring status aligned with ISO 31000 risk management framework.</p>
+  <div class="hero-badge" data-i18n="risk.hero.badge">ISO 31000 · Risk-Based Thinking</div>
+  <h1 data-i18n="risk.hero.title_html" data-i18n-attr="html">Risk <span>Register</span></h1>
+  <p data-i18n="risk.hero.desc">Identified risks, assessments, treatment plans, and monitoring status aligned with ISO 31000 risk management framework.</p>
 </div>
 <div class="content">
-  <div class="section-title">Risk <span style="color:#545a72">Register</span></div>
+  <div class="section-title">Risk <span style="color:var(--text3)" data-i18n="risk.section">Register</span></div>
   <div class="toolbar">
-    <select id="impactFilter"><option value="all">All Impact</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
-    <select id="statusFilter"><option value="all">All Status</option><option value="open">Open</option><option value="mitigated">Mitigated</option><option value="monitoring">Monitoring</option><option value="accepted">Accepted</option></select>
+    <select id="impactFilter"><option value="all" data-i18n="risk.impact_filter">All Impact</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+    <select id="statusFilter"><option value="all" data-i18n="risk.status_filter">All Status</option><option value="open">Open</option><option value="mitigated">Mitigated</option><option value="monitoring">Monitoring</option><option value="accepted">Accepted</option></select>
   </div>
   <table class="risk-table" id="riskTable">
-    <thead><tr><th>ID</th><th>Risk</th><th>Impact</th><th>Prob</th><th>Score</th><th>Treatment</th><th>Status</th></tr></thead>
+    <thead><tr><th data-i18n="risk.table_headers[0]">ID</th><th data-i18n="risk.table_headers[1]">Risk</th><th data-i18n="risk.table_headers[2]">Impact</th><th data-i18n="risk.table_headers[3]">Prob</th><th data-i18n="risk.table_headers[4]">Score</th><th data-i18n="risk.table_headers[5]">Treatment</th><th data-i18n="risk.table_headers[6]">Status</th></tr></thead>
     <tbody id="riskBody"></tbody>
   </table>
 </div>
@@ -114,7 +115,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;al
         <td><span class="risk-impact ${r.i}">${impactMap[r.i]}</span></td>
         <td><span class="risk-prob ${r.p}">${r.p==='high'?'High':r.p==='med'?'Medium':'Low'}</span></td>
         <td style="font-family:'JetBrains Mono',monospace;font-weight:700;color:${r.s>=15?'#ef4444':r.s>=10?'#f97316':'#fbbf24'}">${r.s}</td>
-        <td style="font-size:0.68rem;color:#949aae;max-width:200px">${r.t}</td>
+        <td style="font-size:0.68rem;color:var(--text2);max-width:200px">${r.t}</td>
         <td><span class="risk-status ${r.st}">${r.st}</span></td>
       </tr>`
     ).join('');
@@ -128,6 +129,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;al
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+<script src="i18n.js"></script>
 <script src="nav-logo-anime.js"></script>
+<script src="theme-toggle.js"></script>
 </body>
 </html>

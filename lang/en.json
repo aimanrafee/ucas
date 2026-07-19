@@ -1,0 +1,651 @@
+{
+  "global": {
+    "site_title": "UCAS — Universal Composable Architecture Standard",
+    "logo_text": "UCAS",
+    "license": "Apache 2.0",
+    "version": "v0.1.0",
+    "phase": "Research Phase",
+    "motto": "Build foundations that outlive implementations.",
+    "nav": {
+      "home": "Home",
+      "explorer": "Explorer",
+      "explorer_cta": "Explorer →",
+      "docs": "Docs",
+      "governance": "Governance",
+      "architecture": "Architecture",
+      "research": "Research",
+      "adr": "ADR",
+      "spec": "Spec",
+      "quality": "Quality",
+      "risk": "Risk",
+      "lifecycle": "Lifecycle",
+      "profiles": "Profiles",
+      "certification": "Certification",
+      "search": "Search",
+      "templates": "Templates",
+      "graph": "Graph"
+    },
+    "footer": {
+      "tagline": "UCAS — Universal Composable Architecture Standard",
+      "meta": "Apache 2.0 · Research Phase · v0.1.0"
+    },
+    "classification": {
+      "core": "Core",
+      "planned": "Planned",
+      "future": "Future"
+    }
+  },
+
+  "main": {
+    "title": "UCAS — Universal Composable Architecture Standard",
+    "nav": {
+      "logo_sub": "Architecture Standard",
+      "philosophy": "Philosophy",
+      "layers": "Layers",
+      "pages": "Pages",
+      "principles": "Principles",
+      "explore": "Explore ▾"
+    },
+    "hero": {
+      "badge": "Research & Development · Pre-Foundation",
+      "title_html": "Universal<br>\n        <span class=\"accent-cyan\">Composable Architecture</span><br>\n        <span class=\"accent-gold\">Standard</span>",
+      "line1": "Universal",
+      "line2": "Composable Architecture",
+      "line3": "Standard",
+      "desc": "An open, vendor-neutral, implementation-neutral foundation for designing long-lived systems, specifications, architectures, protocols, and interoperable implementations.",
+      "cta_primary": "Explore Repository",
+      "cta_secondary": "Learn More",
+      "scroll": "Scroll",
+      "metrics": {
+        "files": "Files",
+        "directories": "Directories",
+        "layers": "Layers",
+        "core_layers": "Core Layers"
+      }
+    },
+    "philosophy": {
+      "label": "Core Philosophy",
+      "title_html": "Foundational <span class=\"light\">Beliefs</span>",
+      "title": "Foundational Beliefs",
+      "cards": [
+        { "title": "Foundations Change Slowly", "desc": "Core principles should remain stable across decades, resisting transient technological pressures." },
+        { "title": "Implementations Evolve Rapidly", "desc": "While foundations hold, implementations must adapt freely to changing environments and innovations." },
+        { "title": "Architecture Precedes Implementation", "desc": "Design before building. Architecture is a discipline, not an afterthought." },
+        { "title": "Specifications Outlive Implementations", "desc": "A good specification survives multiple generations of implementation technology." },
+        { "title": "Principles Outlive Technologies", "desc": "Enduring truths about system design transcend any specific tool, language, or platform." },
+        { "title": "Knowledge Should Be Traceable", "desc": "Every decision must be traceable to its underlying rationale, evidence, and context." },
+        { "title": "Decisions Should Be Justified", "desc": "Unsupported claims are discouraged. Evidence and reasoning drive every architectural choice." },
+        { "title": "Vendor Neutrality", "desc": "UCAS must never depend on any single vendor, platform, or ecosystem for its relevance." }
+      ]
+    },
+    "objectives": {
+      "label": "Design Objectives",
+      "title_html": "<span class=\"light\">What</span> <span class=\"dim\">UCAS Aims to Be</span>",
+      "title": "What UCAS Aims to Be",
+      "items": [
+        "Vendor Neutral", "Technology Neutral", "Runtime Neutral", "Platform Neutral",
+        "Language Neutral", "Cloud Optional", "Offline Friendly", "Human Readable",
+        "Machine Readable", "AI Readable", "Extensible", "Composable", "Long-Term Maintainable"
+      ]
+    },
+    "layers_section": {
+      "label": "Repository Architecture",
+      "title_html": "<span class=\"light\">20 Knowledge</span> <span class=\"dim\">Layers</span>",
+      "title": "20 Knowledge Layers",
+      "cta": "Explore All Layers"
+    },
+    "pages_section": {
+      "label": "Navigation",
+      "title_html": "<span class=\"light\">All UCAS</span> <span class=\"dim\">Pages</span>",
+      "title": "All UCAS Pages"
+    },
+    "development": {
+      "label": "Development Philosophy",
+      "title_html": "<span class=\"light\">Foundation</span> <span class=\"dim\">First</span>",
+      "title": "Foundation First",
+      "steps": ["Vision", "Research", "Foundational Principles", "Governance", "Specification", "Profiles", "Reference Implementations", "Tooling", "Ecosystem"]
+    },
+    "principles_section": {
+      "label": "Project Principles",
+      "title_html": "<span class=\"light\">Every Proposal</span> <span class=\"dim\">Should Strive to Be</span>",
+      "title": "Every Proposal Should Strive to Be",
+      "items": ["Necessary", "Independent", "Verifiable", "Composable", "Maintainable", "Evolvable", "Technology-neutral", "Clearly specified", "Reviewable", "Traceable"]
+    },
+    "motto": {
+      "text": "\"Build foundations that outlive implementations.\"",
+      "attribution": "— UCAS"
+    },
+    "explore_dropdown": {
+      "explorer": { "title": "Repository Explorer", "desc": "Browse all 20 layers, stats, tree view" },
+      "docs": { "title": "Documentation Viewer", "desc": "Read documents with sidebar navigation" },
+      "search": { "title": "Search", "desc": "Full-text search across all documents" },
+      "graph": { "title": "Dependency Graph", "desc": "Interactive 20-node architecture graph" },
+      "governance": { "title": "Governance Dashboard", "desc": "Charter, policies, roles, maturity" },
+      "architecture": { "title": "Architecture Visualizer", "desc": "Layers, components, interfaces, viz" },
+      "spec": { "title": "Specification", "desc": "Formal spec documents with tabs" },
+      "adr": { "title": "ADR Log", "desc": "15 decisions with search/filter" },
+      "quality": { "title": "Quality Management", "desc": "ISO 9001 QMS with metrics" },
+      "risk": { "title": "Risk Register", "desc": "ISO 31000 risk matrix" },
+      "lifecycle": { "title": "Lifecycle Processes", "desc": "ISO 12207 phase documents" },
+      "research": { "title": "Research Hub", "desc": "Literature, experiments, benchmarks" },
+      "profiles": { "title": "Profiles & Personas", "desc": "User personas and profiles" },
+      "certification": { "title": "Certification", "desc": "Conformance and certification levels" },
+      "templates": { "title": "Templates Library", "desc": "20 templates across 6 categories" }
+    }
+  },
+
+  "index": {
+    "title": "UCAS — Universal Composable Architecture Standard",
+    "nav": {
+      "logo_sub": "Explorer"
+    },
+    "sidebar": {
+      "logo_sub": "Repository Explorer",
+      "search_placeholder": "Search files, directories...",
+      "search_hint": "/",
+      "search_clear": "Clear",
+      "results": "results",
+      "loading": "Loading repository tree...",
+      "filter_all": "All",
+      "stats": {
+        "dirs": "Dirs",
+        "files": "Files",
+        "layers": "Layers"
+      }
+    },
+    "header": {
+      "tabs": {
+        "layers": "Layers",
+        "tree": "Tree",
+        "stats": "Stats"
+      }
+    },
+    "hero": {
+      "badge": "Repository Explorer",
+      "title_html": "Universal Composable<br>Architecture Standard",
+      "line1": "Universal Composable",
+      "line2": "Architecture Standard",
+      "desc": "An open, vendor-neutral, implementation-neutral foundation for designing long-lived systems, specifications, architectures, protocols, and interoperable implementations.",
+      "stats": {
+        "files": "Files",
+        "directories": "Directories",
+        "total_size": "Total Size",
+        "core_layers": "Core Layers"
+      }
+    },
+    "stats": {
+      "classification_title": "Classification Distribution",
+      "total": "Total",
+      "layer_breakdown": "Layer Breakdown",
+      "table": {
+        "layer": "Layer",
+        "class": "Class",
+        "files": "Files",
+        "dirs": "Dirs",
+        "size": "Size"
+      },
+      "timeline": {
+        "title": "Repository Timeline",
+        "entry1": { "date": "2026-07-19", "title": "Repository Initialised", "desc": "15 knowledge layers, 100+ directories, 100+ files" },
+        "entry2": { "date": "Next", "title": "Foundation Maturation", "desc": "Axioms, principles, ontology, and governance defined" },
+        "entry3": { "date": "Future", "title": "Specification & Profiles", "desc": "Normative specification and implementation profiles" }
+      }
+    },
+    "detail": {
+      "loading": "Loading file content..."
+    }
+  },
+
+  "architecture": {
+    "title": "UCAS — Architecture Visualizer",
+    "nav": { "logo_sub": "Architecture" },
+    "hero": {
+      "badge": "ISO/IEC 12207 · ISO/IEC 42010",
+      "title": "Architecture Visualizer",
+      "title_html": "Architecture <span>Visualizer</span>",
+      "desc": "Structural and behavioural design of the Universal Cognitive Architecture — layers, modules, components, interfaces, and system-wide quality attributes."
+    },
+    "sections": {
+      "layers": "Knowledge Layers — Structural Decomposition",
+      "docs": "Architecture Documents"
+    },
+    "docs": [
+      { "name": "Overview", "desc": "High-level architectural description and scope of the UCAS system." },
+      { "name": "Layers", "desc": "Vertical decomposition into architectural layers and their responsibilities." },
+      { "name": "Modules", "desc": "Module boundaries, interfaces, and internal structure." },
+      { "name": "Components", "desc": "Component specifications, lifecycles, and interactions." },
+      { "name": "Dependencies", "desc": "Inter-component dependency graph and coupling analysis." },
+      { "name": "Interfaces", "desc": "Contract definitions between layers and components." },
+      { "name": "Data Flow", "desc": "Data movement, transformations, and storage across layers." },
+      { "name": "Control Flow", "desc": "Orchestration, scheduling, and control mechanisms." },
+      { "name": "Security", "desc": "Security architecture, threat models, and countermeasures." },
+      { "name": "Observability", "desc": "Monitoring, logging, tracing, and telemetry." },
+      { "name": "Resilience", "desc": "Fault tolerance, redundancy, and recovery strategies." },
+      { "name": "Scalability", "desc": "Scaling characteristics, limits, and strategies." },
+      { "name": "Deployment", "desc": "Deployment models, environments, and CI/CD alignment." },
+      { "name": "Diagrams", "desc": "Index of architecture diagrams and visual models." }
+    ],
+    "read_more": "Read more →"
+  },
+
+  "search": {
+    "title": "UCAS — Search",
+    "nav": { "logo_sub": "Search" },
+    "hero": {
+      "title": "Search UCAS",
+      "title_html": "Search <span>UCAS</span>",
+      "desc": "Full-text search across all documents, specifications, and records.",
+      "placeholder": "Search documents, ADRs, specs..."
+    },
+    "filter_all": "All",
+    "empty": {
+      "heading": "Type a query to search across all UCAS documents.",
+      "no_results": "No documents match your query. Try different terms."
+    },
+    "result_count": "result(s) for"
+  },
+
+  "research": {
+    "title": "UCAS — Research Hub",
+    "nav": { "logo_sub": "Research" },
+    "hero": {
+      "badge": "Evidence-Based · Peer Review · Open Inquiry",
+      "title": "Research Hub",
+      "title_html": "Research <span>Hub</span>",
+      "desc": "Literature, papers, experiments, comparisons, benchmarks, and hypotheses that inform the UCAS specification."
+    },
+    "sections": {
+      "directories": "Research Directories",
+      "areas": "Active Research Areas"
+    },
+    "awaiting": "Awaiting Content",
+    "areas": [
+      "Foundational Architecture", "Specification Engineering", "Systems Methodology",
+      "Interface Contracts", "Dependency Modeling", "Long-Term Maintainability",
+      "Evolutionary Governance", "Interoperability", "AI-Assisted Engineering",
+      "Conformance Methodology", "Cognitive Primitives", "Formal Verification"
+    ]
+  },
+
+  "docs": {
+    "title": "UCAS — Documentation Viewer",
+    "nav": { "logo_sub": "Documentation" },
+    "sidebar": {
+      "title": "Documents",
+      "subtitle": "Browse UCAS documentation tree"
+    },
+    "select_doc": "Select a document",
+    "unavailable": "Preview Unavailable",
+    "unavailable_desc": "This file cannot be previewed. Open it directly in the repository.",
+    "loading": "Loading...",
+    "meta": {
+      "layer": "Layer",
+      "file": "File"
+    }
+  },
+
+  "spec": {
+    "title": "UCAS — Specification",
+    "nav": { "logo_sub": "Specification" },
+    "hero": {
+      "badge": "Specification · ISO/IEC 26514 Aligned",
+      "title": "Specification Documents",
+      "title_html": "Specification <span>Documents</span>",
+      "desc": "Formal specification documents defining the UCAS architecture, interfaces, components, and conformance requirements."
+    },
+    "tabs": ["All", "Core Specs", "Interfaces", "Processes", "References"],
+    "status": {
+      "draft": "draft"
+    },
+    "items": [
+      { "name": "Architecture Specification", "desc": "Formal specification of UCAS architecture, components, and their relationships." },
+      { "name": "Governance Specification", "desc": "Governance model specification including roles, decision processes, and authority." },
+      { "name": "Interface Specification", "desc": "Contractual interface definitions between UCAS subsystems and external systems." },
+      { "name": "Data Model Specification", "desc": "Core data model, entity definitions, relationships, and constraints." },
+      { "name": "Process Specification", "desc": "Standard processes for lifecycle management, quality assurance, and governance." },
+      { "name": "Conformance Specification", "desc": "Conformance criteria, test assertions, and certification requirements." },
+      { "name": "Quality Specification", "desc": "Quality metrics, targets, and measurement specifications following ISO 9001." },
+      { "name": "Risk Specification", "desc": "Risk assessment methodology and treatment specifications aligned to ISO 31000." },
+      { "name": "Lifecycle Specification", "desc": "Lifecycle process definitions aligned with ISO/IEC 12207." },
+      { "name": "Security Specification", "desc": "Security architecture specification including threat model and controls." }
+    ]
+  },
+
+  "adr": {
+    "title": "UCAS — ADR Log",
+    "nav": { "logo_sub": "ADR" },
+    "hero": {
+      "badge": "Architectural Decision Records",
+      "title": "ADR Log",
+      "title_html": "ADR <span>Log</span>",
+      "desc": "Every significant architectural and governance decision, recorded with context, alternatives, consequences, and rationale."
+    },
+    "section": "Decision Records",
+    "search_placeholder": "Search decisions...",
+    "status_filter": "All Status",
+    "statuses": ["Accepted", "Proposed", "Draft", "Superseded", "Rejected"],
+    "showing": "Showing",
+    "of": "of",
+    "decisions": "decisions",
+    "view_record": "View record",
+    "records": [
+      { "id": "ADR-0001", "title": "Use 20-Layer Repository Structure", "status": "accepted", "desc": "Adopt a 20-layer vertical decomposition for organizing all artefacts, aligned with ISO/IEC 12207 lifecycle processes and ISO 9001 quality management." },
+      { "id": "ADR-0002", "title": "ISO-Aligned Documentation Framework", "status": "accepted", "desc": "Adopt ISO/IEC 26514 as the guiding standard for documentation structure, naming, and content requirements." },
+      { "id": "ADR-0003", "title": "Markdown as Primary Format", "status": "accepted", "desc": "Use Markdown for all text artefacts to maximize portability, version control diffing, and toolchain compatibility." },
+      { "id": "ADR-0004", "title": "Architecture Decision Records", "status": "accepted", "desc": "Record all significant decisions as ADRs with context, options, consequences, and rationale, stored under adr/." },
+      { "id": "ADR-0005", "title": "Semantic Versioning Strategy", "status": "proposed", "desc": "Apply semantic versioning to the specification and all core artefacts, with a formal release process." },
+      { "id": "ADR-0006", "title": "Quality Management Integration", "status": "accepted", "desc": "Embed ISO 9001 quality management principles across all processes, with quality records in quality/." },
+      { "id": "ADR-0007", "title": "Risk Management Framework", "status": "proposed", "desc": "Adopt ISO 31000 risk management framework with risk register, assessments, and treatment plans in risk/." },
+      { "id": "ADR-0008", "title": "Programming Language Selection", "status": "draft", "desc": "Define criteria and process for selecting implementation languages for reference tooling." },
+      { "id": "ADR-0009", "title": "Repository Tree Structure", "status": "accepted", "desc": "Define the canonical tree structure for the UCAS repository, balancing navigability and completeness." },
+      { "id": "ADR-0010", "title": "Document Maturity Model", "status": "accepted", "desc": "Introduce a 4-tier maturity model: Draft → Review → Ratified → Archived, tracked in governance/." },
+      { "id": "ADR-0011", "title": "Governance Model Definition", "status": "accepted", "desc": "Adopt a lightweight meritocratic governance model with charter, roles, membership, and decision process." },
+      { "id": "ADR-0012", "title": "Specification Separation Strategy", "status": "proposed", "desc": "Separate specification artefacts from supporting documentation to improve clarity and certification readiness." },
+      { "id": "ADR-0013", "title": "Deprecation Policy", "status": "accepted", "desc": "Define formal deprecation process with deprecation notices, replacement proposals, and sunset timelines." },
+      { "id": "ADR-0014", "title": "Toolchain Independence", "status": "accepted", "desc": "All artefacts must be toolchain-independent; no build-time dependencies beyond standard Markdown rendering." },
+      { "id": "ADR-0015", "title": "Cross-Reference Convention", "status": "accepted", "desc": "Adopt a unified cross-reference convention using relative paths and anchor links for intra-repository links." }
+    ]
+  },
+
+  "risk": {
+    "title": "UCAS — Risk Register",
+    "nav": { "logo_sub": "Risk" },
+    "hero": {
+      "badge": "ISO 31000 · Risk-Based Thinking",
+      "title": "Risk Register",
+      "title_html": "Risk <span>Register</span>",
+      "desc": "Identified risks, assessments, treatment plans, and monitoring status aligned with ISO 31000 risk management framework."
+    },
+    "section": "Risk Register",
+    "impact_filter": "All Impact",
+    "status_filter": "All Status",
+    "impact_options": ["Critical", "High", "Medium", "Low"],
+    "status_options": ["Open", "Mitigated", "Monitoring", "Accepted"],
+    "table_headers": ["ID", "Risk", "Impact", "Prob", "Score", "Treatment", "Status"],
+    "items": [
+      { "id": "RISK-001", "risk": "Scope creep from ungoverned contributions", "impact": "High", "prob": "Medium", "score": 12, "treatment": "Establish change control process and formal RFC procedure", "status": "mitigated" },
+      { "id": "RISK-002", "risk": "Specification divergence over time", "impact": "Critical", "prob": "Low", "score": 10, "treatment": "Adopt ADR system and release management with formal reviews", "status": "monitoring" },
+      { "id": "RISK-003", "risk": "Loss of institutional knowledge", "impact": "High", "prob": "Medium", "score": 12, "treatment": "Comprehensive documentation and knowledge layer with templates", "status": "mitigated" },
+      { "id": "RISK-004", "risk": "Low contributor engagement and attrition", "impact": "Medium", "prob": "High", "score": 10, "treatment": "Membership program, contribution guides, and recognition framework", "status": "open" },
+      { "id": "RISK-005", "risk": "Quality inconsistency across documents", "impact": "High", "prob": "High", "score": 18, "treatment": "Quality management system with templates, reviews, and maturity model", "status": "mitigated" },
+      { "id": "RISK-006", "risk": "Non-conformance to ISO standards", "impact": "Critical", "prob": "Low", "score": 10, "treatment": "ISO alignment embedded in governance and quality frameworks", "status": "monitoring" },
+      { "id": "RISK-007", "risk": "Repository structure becoming unwieldy", "impact": "Medium", "prob": "Medium", "score": 8, "treatment": "Structural conventions and automated validation tooling", "status": "open" },
+      { "id": "RISK-008", "risk": "Licensing and legal ambiguity", "impact": "High", "prob": "Low", "score": 8, "treatment": "License policy and legal review as part of governance", "status": "accepted" },
+      { "id": "RISK-009", "risk": "Technology obsolescence of toolchain", "impact": "Low", "prob": "Medium", "score": 4, "treatment": "Toolchain independence guarantee - Markdown-only requirement", "status": "mitigated" },
+      { "id": "RISK-010", "risk": "Insufficient test coverage of specifications", "impact": "Medium", "prob": "High", "score": 10, "treatment": "Test layer and conformance specification development", "status": "open" },
+      { "id": "RISK-011", "risk": "Community governance disputes", "impact": "High", "prob": "Low", "score": 8, "treatment": "Formal charter, roles, and decision process with conflict resolution", "status": "accepted" },
+      { "id": "RISK-012", "risk": "Failure to achieve certification readiness", "impact": "Critical", "prob": "Medium", "score": 16, "treatment": "Dedicated certification layer with conformance and profiles", "status": "open" }
+    ]
+  },
+
+  "profiles": {
+    "title": "UCAS — Profiles",
+    "nav": { "logo_sub": "Profiles" },
+    "hero": {
+      "badge": "Application Profiles · User Personas",
+      "title": "Profiles & Personas",
+      "title_html": "Profiles <span>&amp; Personas</span>",
+      "desc": "Defined application profiles, user personas, and domain-specific configurations that tailor UCAS to different use cases."
+    },
+    "stats": {
+      "profiles": "Profiles",
+      "personas": "Personas",
+      "domains": "Domains"
+    },
+    "section": "Profiles & Personas",
+    "items": [
+      { "initials": "SP", "title": "Specification Author", "desc": "Creates and maintains specification documents", "tags": ["Spec", "Governance", "ADR"] },
+      { "initials": "AR", "title": "Architecture Reviewer", "desc": "Reviews architecture decisions and proposals", "tags": ["Architecture", "Review", "Quality"] },
+      { "initials": "QA", "title": "Quality Auditor", "desc": "Ensures compliance with ISO 9001 quality standards", "tags": ["Quality", "Audit", "ISO 9001"] },
+      { "initials": "RA", "title": "Risk Analyst", "desc": "Assesses and mitigates project risks", "tags": ["Risk", "Assessment", "ISO 31000"] },
+      { "initials": "LM", "title": "Lifecycle Manager", "desc": "Governs processes across lifecycle phases", "tags": ["Lifecycle", "ISO 12207", "Process"] },
+      { "initials": "CC", "title": "Certification Candidate", "desc": "Prepares for conformance certification", "tags": ["Certification", "Conformance", "Audit"] },
+      { "initials": "CT", "title": "Contributor", "desc": "Submits proposals and improvements", "tags": ["Contributing", "RFC", "Review"] },
+      { "initials": "GL", "title": "Governance Lead", "desc": "Steers project direction and charter", "tags": ["Governance", "Charter", "Decision"] },
+      { "initials": "TD", "title": "Tooling Developer", "desc": "Builds tooling around UCAS artefacts", "tags": ["Tooling", "Automation", "Validation"] },
+      { "initials": "RS", "title": "Researcher", "desc": "Conducts and documents research", "tags": ["Research", "Literature", "Experiments"] }
+    ]
+  },
+
+  "certification": {
+    "title": "UCAS — Certification",
+    "nav": { "logo_sub": "Certification" },
+    "hero": {
+      "badge": "Conformance · Certification · ISO Alignment",
+      "title": "Certification Framework",
+      "title_html": "Certification <span>Framework</span>",
+      "desc": "Conformance criteria, certification levels, assessment checklists, and readiness tracking for UCAS artefact certification."
+    },
+    "section": "Certification Checklist",
+    "items": [
+      { "name": "Conformance Spec", "level": "Level 1", "desc": "Formal conformance specifications defining certification criteria and requirements." },
+      { "name": "Assessment Process", "level": "Level 1", "desc": "Standardized assessment procedures for evaluating conformance against specifications." },
+      { "name": "Certification Levels", "level": "Level 2", "desc": "Defined certification tiers, requirements for each level, and upgrade pathways." },
+      { "name": "Compliance Matrix", "level": "Level 2", "desc": "Cross-reference matrix mapping requirements to certification criteria." },
+      { "name": "Renewal Process", "level": "Level 2", "desc": "Certification renewal cycles, continuing compliance, and recertification." },
+      { "name": "Audit Records", "level": "Level 3", "desc": "Audit history, findings, and certification status tracking." }
+    ],
+    "checklist": [
+      "Governance charter established",
+      "Architecture overview documented",
+      "Quality policy defined",
+      "Risk register initialized",
+      "Lifecycle model defined",
+      "ADR log with >=10 records",
+      "Specification documents in spec/",
+      "Profiles and personas defined",
+      "Certification framework documented",
+      "Conformance test suite"
+    ]
+  },
+
+  "lifecycle": {
+    "title": "UCAS — Lifecycle",
+    "nav": { "logo_sub": "Lifecycle" },
+    "hero": {
+      "badge": "ISO/IEC 12207 · ISO/IEC 15288",
+      "title": "Lifecycle Processes",
+      "title_html": "Lifecycle <span>Processes</span>",
+      "desc": "Systems and software engineering lifecycle processes governing the conception, development, operation, and evolution of UCAS."
+    },
+    "sections": {
+      "phases": "Lifecycle Phases",
+      "docs": "Lifecycle Documents"
+    },
+    "phases": ["Concept", "Development", "Production", "Utilization", "Support", "Retirement"],
+    "docs": [
+      { "name": "Lifecycle Model", "desc": "Overall lifecycle model definition and process framework aligned with ISO/IEC 12207." },
+      { "name": "Agreement Processes", "desc": "Acquisition and supply processes including stakeholder agreements and contracts." },
+      { "name": "Organizational Processes", "desc": "Infrastructure, portfolio, human resource, and quality management processes." },
+      { "name": "Technical Processes", "desc": "Stakeholder needs, requirements, design, implementation, and validation processes." },
+      { "name": "Technical Management", "desc": "Planning, assessment, control, decision, and configuration management processes." },
+      { "name": "Special Processes", "desc": "Tailoring, reuse, and domain-specific process adaptations." }
+    ]
+  },
+
+  "graph": {
+    "title": "UCAS — Dependency Graph",
+    "nav": { "logo_sub": "Graph" },
+    "legend": {
+      "core": "Core",
+      "planned": "Planned",
+      "future": "Future",
+      "dependency": "Dependency"
+    },
+    "tooltip": {
+      "edges": "edges"
+    }
+  },
+
+  "governance": {
+    "title": "UCAS — Governance Dashboard",
+    "nav": { "logo_sub": "Governance" },
+    "hero": {
+      "badge": "ISO 9001 · ISO/IEC 12207 · ISO 31000 Aligned",
+      "title": "Governance Dashboard",
+      "title_html": "Governance <span>Dashboard</span>",
+      "desc": "Charter, policies, roles, decision processes, quality management, risk oversight, and lifecycle governance for the UCAS project."
+    },
+    "stats": {
+      "policies": "Policies",
+      "documents": "Documents",
+      "ratified": "Ratified",
+      "in_draft": "In Draft"
+    },
+    "view_doc": "View document →",
+    "cards": [
+      { "name": "Charter", "status": "Draft", "desc": "Project mission, scope, governing authority, and operational boundaries." },
+      { "name": "Roles", "status": "Draft", "desc": "Defined roles, responsibilities, and appointment processes." },
+      { "name": "Membership", "status": "Draft", "desc": "Membership classes, criteria, rights, and obligations." },
+      { "name": "Maturity Model", "status": "Draft", "desc": "Document and implementation maturity levels and progression." },
+      { "name": "Decision Process", "status": "Draft", "desc": "Voting, quorum, escalation, and consensus-building." },
+      { "name": "Review Process", "status": "Draft", "desc": "Review procedures for specifications, proposals, and artefacts." },
+      { "name": "Contributing Guide", "status": "Draft", "desc": "Practical guide for contributing to UCAS." }
+    ],
+    "section": "Policies & Processes",
+    "policies": [
+      "Change Policy", "Version Policy", "Release Policy", "RFC Process",
+      "Deprecation Policy", "Compatibility Policy", "Security Policy",
+      "Ethics Policy", "License Policy", "Code of Conduct"
+    ]
+  },
+
+  "templates": {
+    "title": "UCAS — Templates",
+    "nav": { "logo_sub": "Templates" },
+    "hero": {
+      "badge": "ISO/IEC 26514 · Standardized Artefacts",
+      "title": "Templates Library",
+      "title_html": "Templates <span>Library</span>",
+      "desc": "Document templates for every artefact type in the UCAS repository, ensuring consistency and ISO/IEC 26514 conformance."
+    },
+    "categories": {
+      "governance": {
+        "label": "Governance",
+        "items": [
+          { "name": "Charter Template", "tags": ["Governance", "Charter"] },
+          { "name": "Policy Template", "tags": ["Governance", "Policy"] },
+          { "name": "Decision Template", "tags": ["Governance", "Decision"] },
+          { "name": "Meeting Minutes", "tags": ["Governance", "Meeting"] }
+        ]
+      },
+      "specification": {
+        "label": "Specification",
+        "items": [
+          { "name": "Specification Template", "tags": ["Spec", "Formal"] },
+          { "name": "Interface Template", "tags": ["Spec", "Interface"] },
+          { "name": "Data Model Template", "tags": ["Spec", "Data"] }
+        ]
+      },
+      "quality": {
+        "label": "Quality",
+        "items": [
+          { "name": "Quality Record", "tags": ["Quality", "Record"] },
+          { "name": "Audit Report", "tags": ["Quality", "Audit"] },
+          { "name": "Non-Conformance", "tags": ["Quality", "NC"] }
+        ]
+      },
+      "risk": {
+        "label": "Risk",
+        "items": [
+          { "name": "Risk Register Entry", "tags": ["Risk", "Register"] },
+          { "name": "Risk Assessment", "tags": ["Risk", "Assessment"] },
+          { "name": "Treatment Plan", "tags": ["Risk", "Treatment"] }
+        ]
+      },
+      "architecture": {
+        "label": "Architecture",
+        "items": [
+          { "name": "Architecture Decision", "tags": ["Architecture", "ADR"] },
+          { "name": "Component Spec", "tags": ["Architecture", "Component"] },
+          { "name": "Interface Contract", "tags": ["Architecture", "Interface"] }
+        ]
+      },
+      "general": {
+        "label": "General",
+        "items": [
+          { "name": "Document Header", "tags": ["General", "Header"] },
+          { "name": "README Template", "tags": ["General", "README"] },
+          { "name": "Index Template", "tags": ["General", "Index"] }
+        ]
+      }
+    }
+  },
+
+  "quality": {
+    "title": "UCAS — Quality Management",
+    "nav": { "logo_sub": "Quality" },
+    "hero": {
+      "badge": "ISO 9001 · ISO/IEC 25010 · ISO/IEC 26514",
+      "title": "Quality Management",
+      "title_html": "Quality <span>Management</span>",
+      "desc": "Quality objectives, metrics, processes, audit records, and continuous improvement aligned with ISO 9001."
+    },
+    "sections": {
+      "metrics": "Key Quality Metrics",
+      "docs": "Quality Documents"
+    },
+    "metrics": [
+      { "name": "Doc Compliance", "value": "65%" },
+      { "name": "Spec Coverage", "value": "30%" },
+      { "name": "ADR Coverage", "value": "45%" },
+      { "name": "Maturity Score", "value": "2" }
+    ],
+    "docs": [
+      { "name": "Quality Manual", "desc": "Quality management system manual aligned with ISO 9001:2015 requirements." },
+      { "name": "Quality Policy", "desc": "Formal quality policy statement and quality objectives for the UCAS project." },
+      { "name": "QA Plan", "desc": "Quality assurance plan covering audits, reviews, and process compliance verification." },
+      { "name": "QC Procedures", "desc": "Quality control procedures for document review, approval, and artefact validation." },
+      { "name": "Metrics", "desc": "Quality metrics definitions, targets, thresholds, and measurement methods." },
+      { "name": "Audits", "desc": "Internal and external audit records, findings, and corrective actions." },
+      { "name": "Improvement", "desc": "Continuous improvement records covering corrective and preventive actions." },
+      { "name": "Training", "desc": "Quality training materials, competence records, and awareness programs." }
+    ]
+  },
+
+  "layer_names": {
+    "foundation": "Foundation",
+    "governance": "Governance",
+    "specification": "Specification",
+    "architecture": "Architecture",
+    "research": "Research",
+    "knowledge": "Knowledge",
+    "ai_interface": "AI Interface",
+    "references": "References",
+    "adr": "ADR",
+    "profiles": "Profiles",
+    "certification": "Certification",
+    "tooling": "Tooling",
+    "examples": "Examples",
+    "templates": "Templates",
+    "tests": "Tests",
+    "assets": "Assets",
+    "quality": "Quality",
+    "documentation": "Documentation",
+    "lifecycle": "Lifecycle",
+    "risk": "Risk"
+  },
+
+  "layer_descriptions": {
+    "foundation": "Project identity, axioms, principles, ontology, and immutable core.",
+    "governance": "Charter, policies, roles, decision processes, and community rules.",
+    "specification": "Normative specification documents — CORE, MODEL, SEMANTICS, SYNTAX.",
+    "architecture": "Structural design — layers, modules, components, interfaces, flows.",
+    "research": "Literature, papers, experiments, hypotheses, and future directions.",
+    "knowledge": "Patterns, anti-patterns, best practices, methodologies, heuristics.",
+    "ai_interface": "Machine-readable ontologies, taxonomies, graphs, and search indexes.",
+    "references": "External standards — ISO, IEEE, IETF, W3C, POSIX, Unicode, and more.",
+    "adr": "Architecture Decision Records with context and rationale.",
+    "profiles": "Implementation profiles for web, embedded, mobile, cloud, edge, AI.",
+    "certification": "Certification levels, criteria, checklists, reports, and badges.",
+    "tooling": "Validators, linters, formatters, generators, converters, analyzers.",
+    "examples": "Usage examples from minimal to enterprise scale.",
+    "templates": "Reusable templates for all document types.",
+    "tests": "Conformance, validation, compatibility, and interoperability tests.",
+    "assets": "Diagrams, images, and media for UCAS documentation.",
+    "quality": "ISO 9001 QMS — policy, audit, CAPA, continual improvement.",
+    "documentation": "ISO/IEC 26514 — documentation planning, design, review, production.",
+    "lifecycle": "ISO/IEC 12207 — agreement, organisational, and technical processes.",
+    "risk": "ISO 31000 — risk framework, assessment, treatment, monitoring."
+  }
+}

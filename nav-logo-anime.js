@@ -13,18 +13,10 @@
     easing: 'easeInOutSine',
     delay: 600
   });
-  anime({
-    targets: el,
-    scale: [1, 1.05, 1],
-    duration: 2400,
-    loop: true,
-    easing: 'easeInOutSine',
-    delay: 600
-  });
   el.addEventListener('mouseenter', function(){
-    anime({ targets: this, rotate: [0, 360], scale: [1, 1.18], duration: 550, easing: 'easeOutExpo' });
+    anime({ targets: this, scale: [1, 1.12], duration: 400, easing: 'easeOutExpo' });
   });
   el.addEventListener('mouseleave', function(){
-    anime({ targets: this, rotate: [360, 720], scale: [1.18, 1], duration: 550, easing: 'easeOutExpo' });
+    anime({ targets: this, scale: [1.12, 1], duration: 400, easing: 'easeOutExpo' });
   });
 })();

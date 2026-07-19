@@ -4,49 +4,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UCAS — Search</title>
+<meta name="i18n-title" content="search.title">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-<style>
+<style>:root{--bg:#06080c;--bg2:#0c0d12;--card:rgba(17,19,24,0.8);--text:#e8eaed;--text2:#949aae;--text3:#545a72;--border:rgba(30,34,53,0.5);--scrollbar:#1e2235;--accent:#4dd9f6;--accent2:#5b8def;--accent-dim:rgba(77,217,246,0.2);--accent-glow:rgba(77,217,246,0.25);--nav-bg:rgba(6,8,12,0.75);--hover:rgba(30,34,53,0.4)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{font-size:15px;-webkit-font-smoothing:antialiased}
-body{font-family:'Inter',sans-serif;background:#06080c;color:#e8eaed;overflow-x:hidden}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
 ::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:#06080c}
-::-webkit-scrollbar-thumb{background:#1e2235;border-radius:10px}
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(6,8,12,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5)}
-.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#e8eaed}
-.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:#4dd9f6;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid rgba(77,217,246,0.2)}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:10px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text)}
+.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:800;color:var(--accent);width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--accent-dim)}
 .nav-logo-text{font-weight:700;font-size:0.85rem}
 .nav-links{display:flex;align-items:center;gap:16px;list-style:none}
-.nav-links a{text-decoration:none;color:#949aae;font-size:0.72rem;font-weight:500;transition:color 0.3s}
-.nav-links a:hover{color:#4dd9f6}
-.nav-links a.active{color:#4dd9f6}
+.nav-links a{text-decoration:none;color:var(--text2);font-size:0.72rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a.active{color:var(--accent)}
 .hero{padding:80px 32px 24px;text-align:center;max-width:800px;margin:0 auto}
 .hero h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:8px}
 .hero h1 span{background:linear-gradient(135deg,#4dd9f6,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero p{font-size:0.85rem;color:#949aae;max-width:500px;margin:0 auto;line-height:1.7}
+.hero p{font-size:0.85rem;color:var(--text2);max-width:500px;margin:0 auto;line-height:1.7}
 .search-box{max-width:640px;margin:16px auto 0;position:relative}
-.search-box input{width:100%;padding:14px 18px 14px 44px;border-radius:12px;border:1px solid rgba(30,34,53,0.5);background:rgba(17,19,24,0.8);color:#e8eaed;font-size:0.85rem;font-family:'Inter',sans-serif;outline:none;transition:all 0.3s}
-.search-box input:focus{border-color:#4dd9f6;background:rgba(17,19,24,1);box-shadow:0 0 0 3px rgba(77,217,246,0.08)}
-.search-box input::placeholder{color:#545a72}
-.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#545a72;pointer-events:none}
+.search-box input{width:100%;padding:14px 18px 14px 44px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.85rem;font-family:'Inter',sans-serif;outline:none;transition:all 0.3s}
+.search-box input:focus{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px var(--accent-glow)}
+.search-box input::placeholder{color:var(--text3)}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none}
 .content{max-width:900px;margin:0 auto;padding:0 32px 60px}
-.search-meta{font-size:0.72rem;color:#545a72;margin:12px 0 16px;min-height:20px}
-.search-meta strong{color:#949aae}
+.search-meta{font-size:0.72rem;color:var(--text3);margin:12px 0 16px;min-height:20px}
+.search-meta strong{color:var(--text2)}
 .results{display:flex;flex-direction:column;gap:8px}
-.result-item{padding:14px 16px;border-radius:10px;background:rgba(17,19,24,0.5);border:1px solid rgba(30,34,53,0.4);transition:all 0.3s;text-decoration:none;color:#e8eaed;display:block}
-.result-item:hover{border-color:rgba(77,217,246,0.15);background:rgba(26,29,40,0.6);transform:translateX(3px)}
+.result-item{padding:14px 16px;border-radius:10px;background:var(--card);border:1px solid var(--border);transition:all 0.3s;text-decoration:none;color:var(--text);display:block}
+.result-item:hover{border-color:var(--accent-dim);background:var(--hover);transform:translateX(3px)}
 .ri-title{font-size:0.82rem;font-weight:600;margin-bottom:2px}
-.ri-path{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#545a72;margin-bottom:4px}
-.ri-desc{font-size:0.7rem;color:#949aae;line-height:1.4}
-.ri-snippet{font-size:0.68rem;color:#5b8def;background:rgba(91,141,239,0.06);padding:6px 10px;border-radius:6px;margin-top:4px;border-left:2px solid rgba(91,141,239,0.2)}
-.empty-state{text-align:center;padding:40px 0;color:#545a72;font-size:0.85rem}
+.ri-path{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--text3);margin-bottom:4px}
+.ri-desc{font-size:0.7rem;color:var(--text2);line-height:1.4}
+.ri-snippet{font-size:0.68rem;color:var(--accent2);background:rgba(91,141,239,0.06);padding:6px 10px;border-radius:6px;margin-top:4px;border-left:2px solid rgba(91,141,239,0.2)}
+.empty-state{text-align:center;padding:40px 0;color:var(--text3);font-size:0.85rem}
 .empty-state .es-icon{font-size:2rem;margin-bottom:8px}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.filter-chip{padding:4px 12px;border-radius:12px;font-size:0.6rem;font-weight:500;cursor:pointer;border:1px solid rgba(30,34,53,0.5);background:transparent;color:#545a72;transition:all 0.3s}
-.filter-chip:hover{border-color:rgba(77,217,246,0.2);color:#949aae}
-.filter-chip.active{background:rgba(77,217,246,0.08);border-color:rgba(77,217,246,0.3);color:#4dd9f6}
+.filter-chip{padding:4px 12px;border-radius:12px;font-size:0.6rem;font-weight:500;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text3);transition:all 0.3s}
+.filter-chip:hover{border-color:var(--accent-dim);color:var(--text2)}
+.filter-chip.active{background:rgba(77,217,246,0.08);border-color:rgba(77,217,246,0.3);color:var(--accent)}
 @media(max-width:768px){
   .hero{padding:60px 20px 20px}
   .content{padding:0 16px 40px}
@@ -55,19 +56,19 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;al
 </head>
 <body>
 <nav>
-  <a class="nav-logo" href="main.html"><span class="nav-logo-icon">⟨/⟩</span><div><span class="nav-logo-text">UCAS</span><span class="nav-logo-sub">Search</span></div></a>
+  <a class="nav-logo" href="main.html"><span class="nav-logo-icon"><img src="assets/images/ucas-logo.png" alt="UCAS" style="width:100%;height:100%;object-fit:contain"></span><div><span class="nav-logo-text">UCAS</span><span class="nav-logo-sub" data-i18n="search.nav.logo_sub">Search</span></div></a>
   <ul class="nav-links">
-    <li><a href="main.html">Home</a></li><li><a href="certification.html">Certification</a></li>
-    <li><a href="search.html" class="active">Search</a></li>
-    <li><a href="index.html">Explorer →</a></li>
+    <li><a href="main.html" data-i18n="global.nav.home">Home</a></li><li><a href="certification.html" data-i18n="global.nav.certification">Certification</a></li>
+    <li><a href="search.html" class="active" data-i18n="global.nav.search">Search</a></li>
+    <li><a href="index.html" data-i18n="global.nav.explorer_cta">Explorer →</a></li>
   </ul>
 </nav>
 <div class="hero">
-  <h1>Search <span>UCAS</span></h1>
-  <p>Full-text search across all documents, specifications, and records.</p>
+  <h1 data-i18n="search.hero.title_html" data-i18n-attr="html">Search <span>UCAS</span></h1>
+  <p data-i18n="search.hero.desc">Full-text search across all documents, specifications, and records.</p>
   <div class="search-box">
     <span class="search-icon">⌕</span>
-    <input type="text" id="searchInput" placeholder="Search documents, ADRs, specs..." autocomplete="off" autofocus>
+    <input type="text" id="searchInput" placeholder="Search documents, ADRs, specs..." data-i18n="search.hero.placeholder" data-i18n-attr="placeholder" autocomplete="off" autofocus>
   </div>
 </div>
 <div class="content">
@@ -178,7 +179,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;al
   function highlight(text,query){
     if(!query)return text;
     const q=query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-    return text.replace(new RegExp(`(${q})`,'gi'),'<strong style="color:#4dd9f6">$1</strong>');
+    return text.replace(new RegExp(`(${q})`,'gi'),'<strong style="color:var(--accent)">$1</strong>');
   }
 
   function buildFilters(){
@@ -210,6 +211,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;display:flex;al
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+<script src="i18n.js"></script>
 <script src="nav-logo-anime.js"></script>
+<script src="theme-toggle.js"></script>
 </body>
 </html>

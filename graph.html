@@ -4,45 +4,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UCAS — Dependency Graph</title>
+<meta name="i18n-title" content="graph.title">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-<style>
+<style>:root{--bg:#06080c;--bg2:#0c0d12;--card:rgba(17,19,24,0.8);--text:#e8eaed;--text2:#949aae;--text3:#545a72;--border:rgba(30,34,53,0.5);--scrollbar:#1e2235;--accent:#4dd9f6;--accent2:#5b8def;--accent-dim:rgba(77,217,246,0.2);--accent-glow:rgba(77,217,246,0.25);--nav-bg:rgba(6,8,12,0.75);--hover:rgba(30,34,53,0.4)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{font-size:15px;-webkit-font-smoothing:antialiased}
-body{font-family:'Inter',sans-serif;background:#06080c;color:#e8eaed;overflow:hidden;height:100vh}
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:rgba(6,8,12,0.75);backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,34,53,0.5)}
-.nav-logo{display:flex;align-items:center;gap:6px;text-decoration:none;color:#e8eaed}
-.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:800;color:#4dd9f6;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:5px;border:1px solid rgba(77,217,246,0.2)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow:hidden;height:100vh}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--text)}
+.nav-logo-icon{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:800;color:var(--accent);width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:5px;border:1px solid var(--accent-dim)}
 .nav-links{display:flex;align-items:center;gap:12px}
-.nav-links a{text-decoration:none;color:#949aae;font-size:0.68rem;font-weight:500;transition:color 0.3s}
-.nav-links a:hover{color:#4dd9f6}
-.nav-links a.active{color:#4dd9f6}
+.nav-links a{text-decoration:none;color:var(--text2);font-size:0.68rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a.active{color:var(--accent)}
 body>canvas{display:block;width:100vw;height:100vh;cursor:grab}
 body>canvas:active{cursor:grabbing}
-.tooltip{position:fixed;padding:10px 14px;border-radius:8px;background:rgba(17,19,24,0.95);border:1px solid rgba(30,34,53,0.6);font-size:0.72rem;pointer-events:none;z-index:2000;display:none;max-width:220px;backdrop-filter:blur(10px)}
-.tooltip .tt-name{font-weight:600;color:#e8eaed;margin-bottom:2px}
-.tooltip .tt-status{font-size:0.6rem;color:#545a72}
-.legend{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:16px;padding:10px 18px;border-radius:10px;background:rgba(17,19,24,0.85);backdrop-filter:blur(10px);border:1px solid rgba(30,34,53,0.4);z-index:100}
-.legend-item{display:flex;align-items:center;gap:6px;font-size:0.6rem;color:#949aae}
+.tooltip{position:fixed;padding:10px 14px;border-radius:8px;background:var(--card);border:1px solid var(--border);font-size:0.72rem;pointer-events:none;z-index:2000;display:none;max-width:220px;backdrop-filter:blur(10px)}
+.tooltip .tt-name{font-weight:600;color:var(--text);margin-bottom:2px}
+.tooltip .tt-status{font-size:0.6rem;color:var(--text3)}
+.legend{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:16px;padding:10px 18px;border-radius:10px;background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);z-index:100}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:0.6rem;color:var(--text2)}
 .legend-dot{width:8px;height:8px;border-radius:50%}
 </style>
 </head>
 <body>
 <nav>
-  <a class="nav-logo" href="main.html"><span class="nav-logo-icon">⟨/⟩</span><span style="font-weight:700;font-size:0.78rem">UCAS</span><span style="font-size:0.65rem;color:#545a72;margin-left:2px">Graph</span></a>
+  <a class="nav-logo" href="main.html"><span class="nav-logo-icon"><img src="assets/images/ucas-logo.png" alt="UCAS" style="width:100%;height:100%;object-fit:contain"></span><span style="font-weight:700;font-size:0.78rem">UCAS</span><span style="font-size:0.65rem;color:var(--text3);margin-left:2px" data-i18n="graph.nav.logo_sub">Graph</span></a>
   <div class="nav-links">
-    <a href="main.html">Home</a><a href="architecture.html">Architecture</a>
-    <a href="graph.html" class="active">Graph</a><a href="index.html">Explorer</a>
+    <a href="main.html" data-i18n="global.nav.home">Home</a><a href="architecture.html" data-i18n="global.nav.architecture">Architecture</a>
+    <a href="graph.html" class="active" data-i18n="global.nav.graph">Graph</a><a href="index.html" data-i18n="global.nav.explorer_cta">Explorer</a>
   </div>
 </nav>
 <canvas id="gc"></canvas>
-<div class="tooltip" id="tip"><div class="tt-name" id="ttN"></div><div class="tt-status" id="ttS"></div><div id="ttD" style="color:#949aae;margin-top:4px;font-size:0.65rem"></div></div>
+<div class="tooltip" id="tip"><div class="tt-name" id="ttN"></div><div class="tt-status" id="ttS"></div><div id="ttD" style="color:var(--text2);margin-top:4px;font-size:0.65rem"></div></div>
 <div class="legend">
-  <span class="legend-item"><span class="legend-dot" style="background:#5b8def"></span>Core</span>
-  <span class="legend-item"><span class="legend-dot" style="background:#fbbf24"></span>Planned</span>
-  <span class="legend-item"><span class="legend-dot" style="background:#a78bfa"></span>Future</span>
-  <span class="legend-item"><span class="legend-dot" style="background:rgba(30,34,53,0.6)"></span>Dependency</span>
+  <span class="legend-item" data-i18n="graph.legend.core"><span class="legend-dot" style="background:#5b8def"></span>Core</span>
+  <span class="legend-item" data-i18n="graph.legend.planned"><span class="legend-dot" style="background:#fbbf24"></span>Planned</span>
+  <span class="legend-item" data-i18n="graph.legend.future"><span class="legend-dot" style="background:#a78bfa"></span>Future</span>
+  <span class="legend-item" data-i18n="graph.legend.dependency"><span class="legend-dot" style="background:var(--text3)"></span>Dependency</span>
 </div>
 <script>
 (function(){
@@ -208,6 +209,8 @@ anime({targets:ND,duration:1500,delay:anime.stagger(30),easing:'easeOutExpo',
 });
 })();
 </script>
+<script src="i18n.js"></script>
 <script src="nav-logo-anime.js"></script>
+<script src="theme-toggle.js"></script>
 </body>
 </html>
